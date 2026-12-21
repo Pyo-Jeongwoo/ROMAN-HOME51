@@ -2652,7 +2652,7 @@ document.addEventListener("click",e=>{const b=e.target.closest(".winAllB");if(!b
   {const bx=new THREE.Box3().setFromObject(a),c=new THREE.Vector3;bx.getCenter(c);if(isFinite(c.x)){a.children.forEach(ch=>{ch.position.x-=c.x;ch.position.z-=c.z});a.position.set(c.x,0,c.z)}a.userData.home={x:isFinite(c.x)?c.x:0,z:isFinite(c.z)?c.z:0};a.userData.y0=q(a.userData.home.x,a.userData.home.z)}
   a.visible=!1;xt[it.id]=a;tt.push(a);
   const sh=$("shop");if(sh&&!$("b-"+it.id)){const br=sh.querySelector(`.row[data-row="${base.id}"]`),o=document.createElement("div");o.className="row devRow";o.dataset.row=it.id;o.dataset.set=base.set||"basic";o.innerHTML=`<img class="th" id="th-${it.id}" alt=""><div><h3>${esc4(it.n)} <span id="lv-${it.id}"></span></h3><p>${esc4(it.d)}</p></div><div class="rb"><button class="buy" id="b-${it.id}" data-id="${it.id}"></button><button class="put" id="pu-${it.id}" data-id="${it.id}" hidden></button></div>`;br?br.after(o):sh.appendChild(o)}
-  try{nn.push(it.id)}catch(e){}};
+  try{Object.keys(an).length&&nn.push(it.id)}catch(e){}};
  const unbuild=id=>{const i=vt.findIndex(t=>t.id===id&&t.devOf);if(i<0)return;vt.splice(i,1);const g=xt[id];if(g){g.parent&&g.parent.remove(g);const j=tt.indexOf(g);j>=0&&tt.splice(j,1);delete xt[id]}const r=document.querySelector(`#shop .row[data-row="${id}"]`);r&&r.remove()};
  const ensureDev=()=>{const L=list(),ids=new Set(L.map(x=>x.id));L.forEach(d=>{try{build(d)}catch(e){console.warn("dev item",e)}});vt.filter(t=>t.devOf&&!ids.has(t.id)).map(t=>t.id).forEach(unbuild)};
  window.__ensureDevItems=ensureDev;
