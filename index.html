@@ -1395,7 +1395,8 @@ body.rsz #panel,body.rsz #histWin,body.rsz #chat,body.rsz #music,body.rsz #actBa
 #p-bag .srow.sfood>img,#p-bag .srow:has(>[data-sshow])>img{flex:none}
 #p-bag .srow.sfood>span,#p-bag .srow:has(>[data-sshow])>span{flex:1 1 calc(100% - 46px);min-width:0;word-break:keep-all;overflow-wrap:anywhere;line-height:1.45}
 #p-bag .srow.sfood>button,#p-bag .srow:has(>[data-sshow])>button{flex:none;white-space:nowrap}
-#p-bag .srow.sfood>.lockB,#p-bag .srow:has(>[data-sshow])>.lockB{margin-left:auto}
+#p-bag .srow.sfood>span+*,#p-bag .srow:has(>[data-sshow])>span+*{margin-left:auto}
+#p-bag .srow.sfood>.lockB+*,#p-bag .srow:has(>[data-sshow])>.lockB+*{margin-left:0}
 
 </style>
 </head>
