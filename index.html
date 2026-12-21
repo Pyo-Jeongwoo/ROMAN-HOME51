@@ -2567,13 +2567,19 @@ document.addEventListener("click",e=>{const b=e.target.closest(".winAllB");if(!b
  const tripOf=()=>{if(!on())return null;const t=myM().trip;return t&&cOf(t.c)&&t.until?t:null};
  const tripActive=()=>!!tripOf();
  window.__tripActive=tripActive;
+ /* 탐사(외출 › 탐사 창)로 떠난 캐릭터: 진행 중인 탐사가 있으면 탐사 중 */
+ const myRun=()=>{if(!ze)return null;const now=Date.now();return((s&&s.expl&&s.expl.runs)||[]).filter(r=>r&&r.by===ze.slot&&+r.endsAt>now).sort((a,b)=>a.endsAt-b.endsAt)[0]||null};
+ const exploring=()=>!!myRun();
+ const blocked=()=>tripActive()||exploring();
+ window.__exploring=exploring;
+ const blockMsg=()=>{const r=myRun();return r&&!tripActive()?tx("block").replace(/[.。!]\s*$/,"")+" · 탐사 남은 시간 "+left(r.endsAt-Date.now()):tx("block")};
  const ticketsOf=c=>+((myM().tickets||{})[c])||0;
  /* 상태 레벨 차단 */
- const _tv=travel;travel=function(e){if(tripActive()){toast(e==="pond"?tx("block"):tx("blockMove"));return}return _tv.apply(this,arguments)};
- const _tr=tryReel;tryReel=function(){if(tripActive())return!1;return _tr.apply(this,arguments)};
- const _cf=catchFish;catchFish=function(e){if(tripActive()&&e&&ze&&e.slot===ze.slot)return;return _cf.apply(this,arguments)};
- const _of=openFarm;openFarm=function(){if(tripActive())return void toast(tx("block"));return _of.apply(this,arguments)};
- const _hs=harvestShroom;harvestShroom=function(){if(tripActive())return void toast(tx("block"));return _hs.apply(this,arguments)};
+ const _tv=travel;travel=function(e){if(tripActive()){toast(e==="pond"?tx("block"):tx("blockMove"));return}if(e==="pond"&&exploring())return void toast(blockMsg());return _tv.apply(this,arguments)};
+ const _tr=tryReel;tryReel=function(){if(blocked())return!1;return _tr.apply(this,arguments)};
+ const _cf=catchFish;catchFish=function(e){if(blocked()&&e&&ze&&e.slot===ze.slot)return;return _cf.apply(this,arguments)};
+ const _of=openFarm;openFarm=function(){if(blocked())return void toast(blockMsg());return _of.apply(this,arguments)};
+ const _hs=harvestShroom;harvestShroom=function(){if(blocked())return void toast(blockMsg());return _hs.apply(this,arguments)};
  /* 외출 메뉴 '여행' */
  const om=$("outM");if(om&&!om.querySelector('[data-go="trip"]')){const b=document.createElement("button");b.setAttribute("role","menuitem");b.dataset.go="trip";b.textContent="여행";om.appendChild(b)}
  const tm=document.createElement("div");tm.id="tripM";tm.setAttribute("role","menu");document.body.appendChild(tm);
@@ -2583,9 +2589,10 @@ document.addEventListener("click",e=>{const b=e.target.closest(".winAllB");if(!b
  document.addEventListener("click",ev=>{
   const tb=ev.target.closest&&ev.target.closest('#outM [data-go="trip"]');
   if(tb){ev.preventDefault();ev.stopImmediatePropagation();if(!ze)return toast("먼저 집에 들어가 주십시오");if(!on()){om&&om.classList.remove("on");return toast(tx("closed"))}openTM(tb);return}
+  if(!blocked())return;
+  const b=ev.target.closest&&ev.target.closest('#outM [data-go="pond"],#spotM [data-spot],#farmAll,[data-act="fish"],[data-chip="fish"]');
+  if(b){ev.preventDefault();ev.stopImmediatePropagation();toast(blockMsg());return}
   if(!tripActive())return;
-  const b=ev.target.closest&&ev.target.closest('#outM [data-go="pond"],#spotM [data-spot],#farmAll');
-  if(b){ev.preventDefault();ev.stopImmediatePropagation();toast(tx("block"));return}
   const og=ev.target.closest&&ev.target.closest('#outM [data-go]');
   if(og){ev.preventDefault();ev.stopImmediatePropagation();toast(tx("blockMove"))}},!0);
  tm.addEventListener("click",ev=>{ev.stopPropagation();const b=ev.target.closest("[data-trip]");if(!b)return;tm.classList.remove("on");om&&om.classList.remove("on");depart(cOf(b.dataset.trip))});
@@ -2608,8 +2615,11 @@ document.addEventListener("click",e=>{const b=e.target.closest(".winAllB");if(!b
   commit(d=>{const m=d.members[ze.slot];if(!m||!m.trip||m.trip.t0!==tr.t0)return;m.trip=null;if(!early){const v=Object.assign({},m.visited||{});v[c.id]||(v[c.id]=Date.now());m.visited=v}});
   if(early)return toast(tx("earlyToast",vars(c)));toast(tx("returnToast",vars(c)));addLog("event",tx("returnLog",vars(c)));showCard(c,first)};
  bar.addEventListener("click",ev=>{const tr=tripOf();if(!tr)return;if(ev.target.closest("[data-tripearly]"))askConfirm(tx("earlyAsk",vars(cOf(tr.c))),()=>{const t2=tripOf();t2&&finish(t2,cOf(t2.c),!0)},"돌아오기")});
- const upd=()=>{markMenu();const tr=ze?tripOf():null;document.body.classList.toggle("tripLock",!!tr);
-  document.querySelectorAll('#outM [data-go="pond"],#farmAll').forEach(b=>{b.toggleAttribute("aria-disabled",!!tr);b.title=tr?tx("block"):""});
+ let wasBlk=!1;
+ const upd=()=>{markMenu();const tr=ze?tripOf():null,blk=!!ze&&blocked();document.body.classList.toggle("tripLock",blk);
+  document.querySelectorAll('#outM [data-go="pond"],#farmAll').forEach(b=>{b.toggleAttribute("aria-disabled",blk);b.title=blk?tx("block"):""});
+  if(blk){const P=ze&&Pe[ze.slot];if(P&&(P.map||"home")==="pond"){P.fishing=!1;try{_tv("home")}catch(e){}toast(blockMsg())}const fd=$("farmDlg");if(fd&&fd.classList.contains("on")){try{closeFarm()}catch(e){fd.classList.remove("on")}toast(blockMsg())}}
+  wasBlk=blk;
   if(!tr){bar.hidden||(bar.hidden=!0);return}
   const c=cOf(tr.c),now=Date.now();if(now>=tr.until)return void finish(tr,c,!1);
   const k=Math.min(1,(now-tr.t0)/Math.max(1,tr.until-tr.t0));
