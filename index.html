@@ -2581,7 +2581,7 @@ document.addEventListener("click",e=>{const b=e.target.closest(".winAllB");if(!b
  const _tv=travel;travel=function(e){if(tripActive()){toast(e==="pond"?tx("block"):tx("blockMove"));return}if(e==="pond"&&exploring())return void toast(blockMsg());return _tv.apply(this,arguments)};
  const _tr=tryReel;tryReel=function(){if(blocked())return!1;return _tr.apply(this,arguments)};
  const _cf=catchFish;catchFish=function(e){if(blocked()&&e&&ze&&e.slot===ze.slot)return;return _cf.apply(this,arguments)};
- const _of=openFarm;openFarm=function(){if(blocked())return void toast(blockMsg());return _of.apply(this,arguments)};
+ const _of=openFarm;openFarm=function(){if(tripActive())return void toast(blockMsg());return _of.apply(this,arguments)};
  const _hs=harvestShroom;harvestShroom=function(){if(blocked())return void toast(blockMsg());return _hs.apply(this,arguments)};
  /* 외출 메뉴 '여행' */
  const om=$("outM");if(om&&!om.querySelector('[data-go="trip"]')){const b=document.createElement("button");b.setAttribute("role","menuitem");b.dataset.go="trip";b.textContent="여행";om.appendChild(b)}
@@ -2621,7 +2621,7 @@ document.addEventListener("click",e=>{const b=e.target.closest(".winAllB");if(!b
  let wasBlk=!1;
  const upd=()=>{markMenu();const tr=ze?tripOf():null,blk=!!ze&&blocked();document.body.classList.toggle("tripLock",blk);
   document.querySelectorAll('#outM [data-go="pond"],#farmAll').forEach(b=>{b.toggleAttribute("aria-disabled",blk);b.title=blk?tx("block"):""});
-  if(blk){const P=ze&&Pe[ze.slot];if(P&&(P.map||"home")==="pond"){P.fishing=!1;try{_tv("home")}catch(e){}toast(blockMsg())}const fd=$("farmDlg");if(fd&&fd.classList.contains("on")){try{closeFarm()}catch(e){fd.classList.remove("on")}toast(blockMsg())}}
+  if(blk){const P=ze&&Pe[ze.slot];if(P&&(P.map||"home")==="pond"){P.fishing=!1;try{_tv("home")}catch(e){}toast(blockMsg())}const fd=$("farmDlg");if(tripActive()&&fd&&fd.classList.contains("on")){try{closeFarm()}catch(e){fd.classList.remove("on")}toast(blockMsg())}}
   wasBlk=blk;
   if(!tr){bar.hidden||(bar.hidden=!0);return}
   const c=cOf(tr.c),now=Date.now();if(now>=tr.until)return void finish(tr,c,!1);
@@ -2796,6 +2796,42 @@ document.addEventListener("click",e=>{const b=e.target.closest(".winAllB");if(!b
   w.addEventListener("click",ev=>{const b=ev.target.closest("[data-shd]");if(!b)return;if(!ze)return toast("먼저 집에 들어가 주십시오");
    if(b.dataset.shd==="save"){const o={};L.querySelectorAll("[data-shid]").forEach(t=>{const id=t.dataset.shid,v=t.value.replace(/\s+/g," ").trim();v&&v!==DEF[id]&&(o[id]=v.slice(0,200))});commit(d=>{d.cfg=Object.assign({},d.cfg||{},{shroomD:o})});setTimeout(()=>{apply();draw()},80);toast("도감 소개문을 저장했습니다")}
    else askConfirm("버섯 소개문을 모두 기본 문구로 돌릴까요?",()=>{commit(d=>{d.cfg=Object.assign({},d.cfg||{},{shroomD:{}})});setTimeout(()=>{apply();draw()},80);toast("기본 소개문으로 돌렸습니다")},"돌리기")})}}
+
+/* 19) 시든 버섯: 다 자란 뒤 N시간(기본 48) 안 따면 시든 버섯으로 바뀜 · 시간은 정우 전용에서 */
+{const WID="withered";
+ Qo.some(t=>t.id===WID)||Qo.push({id:WID,n:"시든 버섯",r:1,min:2,max:20,p:8,g:180,cap:0x4e6a3c,stem:0x8a7e72,sh:"wither",sleepy:!0,shroom:!0,d:"너무 오래 안 따서 시들어 버렸습니다. 기운이 하나도 없습니다."});
+ const rs0=rollShroom;rollShroom=function(){let t;for(let i=0;i<30;i++){t=rs0.apply(this,arguments);if(!t||t.id!==WID)return t}return Qo[0]};
+ const sm1=shroomMesh;shroomMesh=function(t){if(!t||t.sh!=="wither")return sm1.apply(this,arguments);
+  const e=new THREE.Group,flat=c=>new THREE.MeshStandardMaterial({color:ds(c,.12),emissive:ds(c,.12).multiplyScalar(.18),roughness:.9,metalness:0,flatShading:!0});
+  const bm=flat(t.stem),body=new THREE.Mesh(new THREE.CylinderGeometry(.042,.05,.085,7),bm);body.position.y=.0425;body.rotation.y=.3;e.add(body);
+  [-1,1].forEach(sd=>{const a=new THREE.Mesh(new THREE.CylinderGeometry(.011,.013,.06,5),bm);a.position.set(.05*sd,.045,.004);a.rotation.z=.18*sd;e.add(a)});
+  const cg=new THREE.ConeGeometry(.068,.105,7,1,!1,Math.PI/7);const P=cg.attributes.position;for(let i=0;i<P.count;i++){const y=P.getY(i);y>.02&&P.setX(i,P.getX(i)+(y-.02)*.55)}cg.computeVertexNormals();
+  const cap=new THREE.Mesh(cg,flat(t.cap));cap.position.y=.085+.042;cap.rotation.z=-.12;e.add(cap);
+  const em=new THREE.MeshBasicMaterial({color:0x2a231d}),yy=-.018,ap=.068*(.5-yy/.105)*Math.cos(Math.PI/7)+.0018,tilt=Math.atan(.068/.105);
+  [-1,1].forEach(sd=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(.017,.0055),em);m.position.set(.015*sd,yy,ap);m.rotation.set(-tilt,0,.18*sd);cap.add(m)});
+  e.userData.faceY=99;return e};
+ const si1=shroomIcon;shroomIcon=function(t,e){if(!t||t.sh!=="wither")return si1.apply(this,arguments);
+  const a=document.createElement("canvas");a.width=96,a.height=64;const n=a.getContext("2d");n.translate(48,40);const C=x=>e?"#"+ds(x,.12).getHexString():null;
+  n.fillStyle=C(t.stem)||"#ddd7cd";n.beginPath();n.roundRect?n.roundRect(-11,-6,22,26,6):n.rect(-11,-6,22,26);n.fill();n.fillRect(-16,-2,5,16);n.fillRect(11,-2,5,16);
+  n.fillStyle=C(t.cap)||"#cfc8bd";n.beginPath();n.moveTo(-16,-4);n.quadraticCurveTo(-4,-30,14,-32);n.quadraticCurveTo(8,-18,16,-4);n.closePath();n.fill();
+  if(e){n.strokeStyle="#2e2620";n.lineWidth=1.8;n.beginPath();n.moveTo(-8,-12);n.lineTo(-3,-12);n.moveTo(4,-12);n.lineTo(9,-12);n.stroke()}
+  else{n.setTransform(1,0,0,1,0,0);n.fillStyle="#9b938a";n.font="bold 16px sans-serif";n.textAlign="center";n.fillText("?",48,40)}return a.toDataURL()};
+ const DEFH=48,hours=()=>{const v=+((s&&s.cfg&&s.cfg.witherH));return v>0?v:DEFH};
+ const ripeAt=(sl,now)=>{if(slotGrowth(sl,now)<1)return null;let lo=sl.t0,hi=now;for(let i=0;i<32&&hi-lo>1e3;i++){const m=(lo+hi)/2;slotGrowth(sl,m)>=1?hi=m:lo=m}return hi};
+ window.__witherInfo=i=>{const sl=s&&s.shroom&&s.shroom.slots[i];if(!sl)return null;const r=ripeAt(sl,Date.now());return{k:sl.k,ripeAt:r,left:r==null?null:r+hours()*36e5-Date.now()}};
+ const check=()=>{if(!ze||!s||!s.shroom||!Array.isArray(s.shroom.slots))return;const now=Date.now(),H=hours()*36e5,due=[];
+  s.shroom.slots.forEach((sl,i)=>{if(!sl||sl.k===WID)return;const r=ripeAt(sl,now);r!=null&&now-r>=H&&due.push(i)});
+  due.length&&commit(d=>{const ss=d.shroom&&d.shroom.slots;ss&&due.forEach(i=>{const sl=ss[i];sl&&sl.k!==WID&&(sl.from=sl.k,sl.k=WID,sl.wAt=now,delete sl.gt,delete sl.big,sl.s=Math.max(2,Math.min(20,sl.s||5)))})})};
+ setInterval(()=>{try{check()}catch(e){console.warn("wither",e)}},5e3);
+ const db=$("devBox");if(db&&!$("dvWither")){const w=document.createElement("details");w.className="devd";w.id="dvWither";
+  w.innerHTML='<summary><b>시든 버섯</b> <span class="small">다 자란 뒤 안 따면 시드는 시간 · 모두에게 적용</span></summary><div class="lned"><label class="lnl" style="align-items:center"><span>시드는 시간</span><span><input type="number" id="dvWitherH" min="0.01" step="1" style="width:80px"> 시간 <button type="button" class="btn sm" data-wth="save">저장</button></span></label><p class="small" id="dvWitherSt" style="margin:2px 0 8px"></p><button type="button" class="btn sm ghost" data-wth="now">첫 칸 지금 시들게 하기 (테스트)</button></div>';
+  db.appendChild(w);const inp=$("dvWitherH"),st=$("dvWitherSt");
+  const load=()=>{inp.value=hours();const i=window.__witherInfo(0);st.textContent=`기본 ${DEFH}시간 · 지금 ${hours()}시간`+(i&&i.k!==WID&&i.left!=null?` · 첫 칸은 ${Math.max(0,Math.ceil(i.left/6e4))}분 뒤 시듦`:"")};
+  w.addEventListener("toggle",()=>{w.open&&load()});
+  w.addEventListener("click",ev=>{const b=ev.target.closest("[data-wth]");if(!b)return;if(!ze||!s)return toast("먼저 집에 들어가 주십시오");
+   if(b.dataset.wth==="save"){const v=+inp.value;if(!(v>0))return toast("0보다 큰 시간을 넣어 주십시오");commit(d=>{d.cfg=Object.assign({},d.cfg||{},{witherH:Math.round(v*100)/100})});setTimeout(()=>{load();check()},80);toast(`다 자란 버섯은 ${Math.round(v*100)/100}시간 뒤에 시듭니다`)}
+   else{if(!s.shroom||!s.shroom.slots[0])return;const now=Date.now();commit(d=>{const sl=d.shroom.slots[0];if(!sl)return;sl.from=sl.k===WID?sl.from:sl.k;sl.k=WID;sl.wAt=now;sl.t0=Math.min(sl.t0,now-sl.dur-1e3);delete sl.gt;delete sl.big;sl.s=Math.max(2,Math.min(20,sl.s||5))});setTimeout(load,80);toast("첫 칸 버섯이 시들었습니다")}})}
+}
 
 })()}catch(e){console.warn("prog ext",e)}
 }
