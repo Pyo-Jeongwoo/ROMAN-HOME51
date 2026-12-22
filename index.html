@@ -1441,6 +1441,12 @@ body.tripLock #outM [data-go="pond"],body.tripLock #farmAll{opacity:.45}
 .qb{display:inline-block;font-style:normal;font-size:10.5px;font-weight:700;line-height:1.5;padding:0 7px;border-radius:999px;color:var(--qc);border:1px solid color-mix(in srgb,var(--qc) 45%,transparent);background:color-mix(in srgb,var(--qc) 10%,#fff);vertical-align:1px;margin:0 3px 0 2px;white-space:nowrap}
 .qb.q4{color:#fff;border-color:transparent;background:linear-gradient(90deg,#b4456e,#d98a3a,#e9c158)}
 
+#bottleTip{position:fixed;z-index:9999;left:0;top:0;max-width:240px;padding:9px 12px 10px;background:#f5ecda;border:1px solid #dcc9a6;border-radius:10px;box-shadow:0 6px 18px rgba(80,60,30,.18);color:#5b4632;font:13px/1.55 "Nanum Gothic",sans-serif;pointer-events:none;opacity:0;transform:translateY(2px);transition:opacity .12s,transform .12s;word-break:keep-all;overflow-wrap:anywhere}
+#bottleTip.on{opacity:1;transform:none}
+#bottleTip small{display:block;font-size:10.5px;color:#9a8466;margin-bottom:3px}
+#bottleTip p{margin:0;white-space:pre-wrap}
+#bagBox .srow.sbottle{cursor:help}
+
 </style>
 </head>
 <body>
@@ -2499,8 +2505,7 @@ document.addEventListener("click",e=>{const b=e.target.closest(".winAllB");if(!b
  const esc2=v=>String(v==null?"":v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
  const arch=()=>(((s&&s.bottles)||{})[ze&&ze.slot]||[]);
  __bottlePick=()=>{const p=pool();return p[Math.floor(Math.random()*p.length)]};
- __bottleShow=m=>{if(!ze)return;const slot=ze.slot;commit(d=>{d.bottles=Object.assign({},d.bottles||{});d.bottles[slot]=(d.bottles[slot]||[]).concat([{m:String(m).slice(0,120),t:Date.now()}]).slice(-60)});
-  toast("편지: “"+m+"” · 가방에서 다시 읽을 수 있습니다")};
+ __bottleShow=m=>{if(!ze)return;toast("편지: “"+m+"” · 가방에서 마우스를 올리면 다시 볼 수 있습니다")};
  let dlg=null,view=null;
  const ensure=()=>{if(dlg)return dlg;dlg=document.createElement("div");dlg.className="modal";dlg.id="bottleDlg";dlg.innerHTML='<div class="dlg mail bottleW"><button class="mx" id="bottleX" aria-label="닫기">✕</button><h2>병 속 편지</h2><div class="subTabs" id="bottleTabs"></div><div id="bottleBody"></div></div>';document.body.appendChild(dlg);
   dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.id==="bottleX")return void dlg.classList.remove("on");const b=e.target.closest("button");if(!b)return;if(b.dataset.btab){view=b.dataset.btab==="list"?{list:1}:view&&view.one?view:arch().length?{one:arch()[arch().length-1]}:{list:1};render();return}if(b.dataset.bone!=null){const a=arch().slice().reverse()[+b.dataset.bone];a&&(view={one:a},render())}});
@@ -2512,13 +2517,26 @@ document.addEventListener("click",e=>{const b=e.target.closest(".winAllB");if(!b
   const x=view.one||{m:"",t:Date.now()};B.innerHTML=`<div class="letter pp-kraft bottleL"><div class="lt-to">병 속에서 나온 쪽지</div><div class="lt-body">${esc2(x.m)}</div><div class="lt-from">${new Date(x.t).toLocaleDateString("ko-KR",{year:"numeric",month:"long",day:"numeric"})} · 바다에서</div></div>`};
  const open2=v=>{ensure();view=v;dlg.classList.add("on");render()};
  window.__openBottle=open2;
- /* 가방: 병 속 편지 줄에 '읽기' · 위쪽에 '모아 보기' */
- const deco=()=>{const box=$("bagBox");if(!box||!ze)return;box.querySelectorAll(".srow").forEach(r=>{const sb=r.querySelector(".sell[data-i]");if(!sb)return;const it=(s.bag||[])[+sb.dataset.i];const want=!!it&&it.k==="letter";r.classList.contains("sbottle")!==want&&r.classList.toggle("sbottle",want);const ex=r.querySelector("[data-bread]");if(want&&!ex){const b=document.createElement("button");b.type="button";b.className="breadB";b.dataset.bread=sb.dataset.i;b.textContent="읽기";const srb=sb.parentNode,tb=srb.querySelector(".toss");srb.insertBefore(b,tb||sb)}else if(!want&&ex)ex.remove();else if(want&&ex&&ex.dataset.bread!==sb.dataset.i)ex.dataset.bread=sb.dataset.i});
-  const n=arch().length,h=box.querySelector(".bagH");let ab=box.querySelector(".bottleAll");if(n&&h&&!ab){ab=document.createElement("button");ab.type="button";ab.className="bottleAll";h.after(ab)}if(ab){if(!n||!h)ab.remove();else{const tx=`병 속 편지 모아 보기 · ${n}통`;ab.textContent!==tx&&(ab.textContent=tx)}}};
- {const box=$("bagBox");box&&new MutationObserver(()=>deco()).observe(box,{childList:!0,subtree:!0});setInterval(()=>{try{deco();dlg&&dlg.classList.contains("on")&&view&&view.list&&render()}catch(e){}},1e3)}
- document.addEventListener("click",e=>{const b=e.target.closest("[data-bread],.bottleAll");if(!b||!b.closest("#bagBox"))return;e.preventDefault();e.stopImmediatePropagation();if(b.classList.contains("bottleAll"))return open2({list:1});const i0=+b.dataset.bread,it=(s.bag||[])[i0];if(!it)return;const m=msgOf(it);
-  if(!it.msg){const slot=ze&&ze.slot,tt=it.t;commit(d=>{const x=(d.bag||[]).find(y=>y&&y.k==="letter"&&y.t===tt&&!y.msg);x&&(x.msg=m);if(slot){d.bottles=Object.assign({},d.bottles||{});const L=d.bottles[slot]||[];L.some(z=>z.t===tt)||(d.bottles[slot]=L.concat([{m,t:tt}]).sort((p,q)=>p.t-q.t).slice(-60))}})}
-  open2({one:{m,t:it.t}})},!0);
+ /* 가방: 병 속 편지는 다른 아이템과 같은 줄 · 마우스를 올리면 베이지색 쪽지 창으로 내용 */
+ const tip=document.createElement("div");tip.id="bottleTip";tip.setAttribute("role","tooltip");document.body.appendChild(tip);
+ let tipRow=null,tipT=0;
+ const rowItem=r=>{const sb=r&&r.querySelector(".sell[data-i],.toss[data-i]");return sb?(s.bag||[])[+sb.dataset.i]:null};
+ const showTip=(r,x,y)=>{const it=rowItem(r);if(!it||it.k!=="letter")return hideTip();if(tipRow!==r){tipRow=r;tip.innerHTML=`<small>병 속 편지 · ${new Date(it.t||Date.now()).toLocaleDateString("ko-KR",{month:"long",day:"numeric"})}</small><p>${esc2(msgOf(it))}</p>`}
+  tip.classList.add("on");const w=tip.offsetWidth,hh=tip.offsetHeight;let L=x+14,T=y+16;L+w>innerWidth-8&&(L=Math.max(8,x-w-12));T+hh>innerHeight-8&&(T=Math.max(8,y-hh-12));tip.style.left=L+"px";tip.style.top=T+"px"};
+ const hideTip=()=>{tipRow=null;tip.classList.remove("on")};
+ const deco=()=>{const box=$("bagBox");if(!box||!ze)return;box.querySelectorAll(".srow").forEach(r=>{const it=rowItem(r),want=!!it&&it.k==="letter";r.classList.contains("sbottle")!==want&&r.classList.toggle("sbottle",want)});
+  box.querySelectorAll("[data-bread],.bottleAll").forEach(x=>x.remove());tipRow&&!tipRow.isConnected&&hideTip()};
+ {const box=$("bagBox");if(box){new MutationObserver(()=>deco()).observe(box,{childList:!0,subtree:!0});
+   box.addEventListener("mousemove",e=>{const r=e.target.closest(".srow.sbottle");r&&!e.target.closest("button")?showTip(r,e.clientX,e.clientY):tipRow&&hideTip()});
+   box.addEventListener("mouseleave",hideTip);box.addEventListener("scroll",hideTip,!0);
+   box.addEventListener("click",e=>{const r=e.target.closest(".srow.sbottle");if(!r||e.target.closest("button"))return;const b=r.getBoundingClientRect();showTip(r,b.left+40,b.top+b.height/2);clearTimeout(tipT);tipT=setTimeout(hideTip,3500)})}
+  setInterval(()=>{try{deco();migrate()}catch(e){}},1e3)}
+ /* 예전 '모아 보기'에만 있던 편지를 가방 아이템으로 옮김 (가방 60칸 안에서, 옮긴 만큼 모아 보기에서 뺌) */
+ let migBusy=0;const migrate=()=>{if(!ze||!s||migBusy)return;const slot=ze.slot,A=(((s.bottles||{})[slot])||[]);if(!A.length)return;const room=60-(s.bag||[]).length;if(room<=0)return;
+  migBusy=1;setTimeout(()=>{migBusy=0},3e3);
+  commit(d=>{const L=((d.bottles||{})[slot]||[]).slice(),bag=d.bag||(d.bag=[]),has=new Set(bag.filter(x=>x&&x.k==="letter").map(x=>x.t));let free=60-bag.length;const keep=[],add=[];
+   L.forEach(x=>{if(has.has(x.t))return;free>0?(add.push({k:"letter",s:20,t:x.t,who:ze.name,own:slot,msg:String(x.m||"").slice(0,120)}),free--):keep.push(x)});
+   add.length&&(d.bag=bag.concat(add.sort((p,q)=>p.t-q.t)));d.bottles=Object.assign({},d.bottles||{});d.bottles[slot]=keep});setTimeout(()=>{try{document.querySelector("#p-bag.on")&&renderDex()}catch(e){}},80)};
  /* 정우 전용: 병 속 편지 문구 */
  const db=$("devBox");if(db&&!$("dvBottle")){const w=document.createElement("details");w.className="devd";w.id="dvBottle";
   w.innerHTML='<summary><b>병 속 편지 문구</b> <span class="small">낚시로 건지는 쪽지 내용 · 한 줄에 하나 · 모두에게 적용</span></summary><div class="lned"><textarea id="dvBottleTx" rows="10" spellcheck="false" style="width:100%;box-sizing:border-box;border-radius:8px;border:1px solid var(--line);padding:8px;font:inherit;font-size:12px;line-height:1.6;resize:vertical;background:#fffdf8"></textarea><p class="small" id="dvBottleN" style="margin:2px 0"></p><div class="devrow"><button type="button" data-db="save">병편지 문구 저장</button><button type="button" data-db="def">기본 문구로</button></div></div>';
