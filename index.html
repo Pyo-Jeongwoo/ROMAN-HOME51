@@ -4811,11 +4811,11 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-kfset]");i
   const EX=[.25,.75],EY=kind==="duck"?.44:kind==="alien"?.5:.47;
   if(kind==="dog"){c.fillStyle=muz;c.beginPath();c.ellipse(128,170,52,36,0,0,7);c.fill()}
   /* 눈: 낙서처럼 삐뚤빼뚤한 손그림 */
-  const ER=kind==="alien"?[22,27]:[17,21];let sd=kind.length*7+3;const rnd=()=>{sd=(sd*9301+49297)%233280;return sd/233280};
+  const ER=kind==="alien"?[11,13.5]:[8.5,10.5];let sd=kind.length*7+3;const rnd=()=>{sd=(sd*9301+49297)%233280;return sd/233280};
   const wob=(X,Y,rx,ry,amp,n)=>{c.beginPath();const ph=rnd()*6;for(let i=0;i<=n;i++){const a2=i/n*Math.PI*2,j=1+amp*(Math.sin(a2*3+ph)*.5+(rnd()-.5));const x=X+Math.cos(a2)*rx*j,y=Y+Math.sin(a2)*ry*j;i?c.lineTo(x,y):c.moveTo(x,y)}c.closePath()};
   EX.forEach(x=>{const X=x*256,Y=EY*256,col=kind==="alien"?"#1f2a22":"#2a221e";c.fillStyle=col;wob(X,Y,ER[0]*.92,ER[1]*.92,.16,26);c.fill();
-    c.strokeStyle=col;c.lineCap="round";c.lineJoin="round";for(let k=0;k<3;k++){c.lineWidth=2.2+rnd()*1.6;wob(X+(rnd()-.5)*3,Y+(rnd()-.5)*3,ER[0]*(1+rnd()*.12),ER[1]*(1+rnd()*.1),.14,18);c.stroke()}
-    c.fillStyle="#ffffff";wob(X+ER[0]*.3,Y-ER[1]*.35,6,5.5,.3,10);c.fill();wob(X-ER[0]*.3,Y+ER[1]*.32,2.8,2.6,.35,8);c.fill()});
+    c.strokeStyle=col;c.lineCap="round";c.lineJoin="round";for(let k=0;k<3;k++){c.lineWidth=1.6+rnd()*1.1;wob(X+(rnd()-.5)*3,Y+(rnd()-.5)*3,ER[0]*(1+rnd()*.12),ER[1]*(1+rnd()*.1),.14,18);c.stroke()}
+    c.fillStyle="#ffffff";wob(X+ER[0]*.3,Y-ER[1]*.35,3.2,3,.3,10);c.fill();wob(X-ER[0]*.3,Y+ER[1]*.32,1.5,1.4,.35,8);c.fill()});
   c.strokeStyle="#3a2c26";c.lineWidth=4.5;c.lineCap="round";c.lineJoin="round";
   if(kind==="cat"){c.fillStyle="#e89aa6";c.beginPath();c.moveTo(121,150);c.lineTo(135,150);c.lineTo(128,158);c.closePath();c.fill();c.beginPath();c.moveTo(128,158);c.quadraticCurveTo(122,172,112,166);c.moveTo(128,158);c.quadraticCurveTo(134,172,144,166);c.stroke();
     c.lineWidth=2.5;c.strokeStyle="rgba(58,44,38,.55)";[[-1,0],[1,0]].forEach(([s])=>{[[150,-6],[160,4]].forEach(([y,d])=>{c.beginPath();c.moveTo(128+s*34,y);c.lineTo(128+s*62,y+d);c.stroke()})})}
