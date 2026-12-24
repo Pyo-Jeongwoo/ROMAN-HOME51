@@ -4804,6 +4804,65 @@ window.__glRevive=()=>{const TK=["map","alphaMap","aoMap","bumpMap","displacemen
 window.__kfBtns=()=>{try{const D=decoOf(),own=(s.deco||{}).own||{};const L=Ya.f.filter(f=>f[3]&&(own["f_"+f[0]]||own["kf_"+f[0]]));if(!L.length)return"";return'<h4>부엌 바닥</h4><div class="sdGrid">'+L.map(f=>`<button type="button" class="sdItem own" data-kfset="${f[0]}"><img src="${decoSwatch("f",f[0],(D.kf||{}).c||"#d3ccc0")}" alt=""><b>${f[1]}</b><span>${D.kf&&D.kf.t===f[0]?"부엌에 쓰는 중":"부엌 바닥에 쓰기"}</span></button>`).join("")+"</div>"}catch(x){return""}};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-kfset]");if(!b||!ze)return;const v=b.dataset.kfset;commit(t=>{t.deco=t.deco||{};t.deco.kf=Object.assign({},decoOf().kf,{t:v});t.deco.own=Object.assign({},t.deco.own,{["kf_"+v]:1})});toast("부엌 바닥을 바꿨습니다");const cb=document.getElementById("catBox");cb&&(cb.dataset.k="")},!0);
 
+/* ================= 반려동물: 더 귀여운 비율 + 얼굴은 그림(매핑)으로 · 미간 넓게 ================= */
+{
+ const FACE={};
+ const faceTex=(kind,fur,muz)=>{const k=kind+fur;if(FACE[k])return FACE[k];const cv=document.createElement("canvas");cv.width=cv.height=256;const c=cv.getContext("2d");
+  const EX=[.25,.75],EY=kind==="duck"?.44:kind==="alien"?.5:.47;
+  if(kind==="dog"){c.fillStyle=muz;c.beginPath();c.ellipse(128,170,52,36,0,0,7);c.fill()}
+  /* 눈: 낙서처럼 삐뚤빼뚤한 손그림 */
+  const ER=kind==="alien"?[22,27]:[17,21];let sd=kind.length*7+3;const rnd=()=>{sd=(sd*9301+49297)%233280;return sd/233280};
+  const wob=(X,Y,rx,ry,amp,n)=>{c.beginPath();const ph=rnd()*6;for(let i=0;i<=n;i++){const a2=i/n*Math.PI*2,j=1+amp*(Math.sin(a2*3+ph)*.5+(rnd()-.5));const x=X+Math.cos(a2)*rx*j,y=Y+Math.sin(a2)*ry*j;i?c.lineTo(x,y):c.moveTo(x,y)}c.closePath()};
+  EX.forEach(x=>{const X=x*256,Y=EY*256,col=kind==="alien"?"#1f2a22":"#2a221e";c.fillStyle=col;wob(X,Y,ER[0]*.92,ER[1]*.92,.16,26);c.fill();
+    c.strokeStyle=col;c.lineCap="round";c.lineJoin="round";for(let k=0;k<3;k++){c.lineWidth=2.2+rnd()*1.6;wob(X+(rnd()-.5)*3,Y+(rnd()-.5)*3,ER[0]*(1+rnd()*.12),ER[1]*(1+rnd()*.1),.14,18);c.stroke()}
+    c.fillStyle="#ffffff";wob(X+ER[0]*.3,Y-ER[1]*.35,6,5.5,.3,10);c.fill();wob(X-ER[0]*.3,Y+ER[1]*.32,2.8,2.6,.35,8);c.fill()});
+  c.strokeStyle="#3a2c26";c.lineWidth=4.5;c.lineCap="round";c.lineJoin="round";
+  if(kind==="cat"){c.fillStyle="#e89aa6";c.beginPath();c.moveTo(121,150);c.lineTo(135,150);c.lineTo(128,158);c.closePath();c.fill();c.beginPath();c.moveTo(128,158);c.quadraticCurveTo(122,172,112,166);c.moveTo(128,158);c.quadraticCurveTo(134,172,144,166);c.stroke();
+    c.lineWidth=2.5;c.strokeStyle="rgba(58,44,38,.55)";[[-1,0],[1,0]].forEach(([s])=>{[[150,-6],[160,4]].forEach(([y,d])=>{c.beginPath();c.moveTo(128+s*34,y);c.lineTo(128+s*62,y+d);c.stroke()})})}
+  else if(kind==="dog"){c.fillStyle="#2a221e";c.beginPath();c.ellipse(128,152,13,9,0,0,7);c.fill();c.fillStyle="rgba(255,255,255,.6)";c.beginPath();c.arc(124,149,3,0,7);c.fill();c.beginPath();c.moveTo(128,161);c.lineTo(128,168);c.quadraticCurveTo(120,180,110,172);c.moveTo(128,168);c.quadraticCurveTo(136,180,146,172);c.stroke();
+    c.fillStyle="#e8808c";c.beginPath();c.ellipse(128,184,8,9,0,0,7);c.fill()}
+  else if(kind==="bunny"){c.fillStyle="#e89aa6";c.beginPath();c.ellipse(128,151,7,5,0,0,7);c.fill();c.beginPath();c.moveTo(128,156);c.lineTo(128,163);c.quadraticCurveTo(122,173,114,168);c.moveTo(128,163);c.quadraticCurveTo(134,173,142,168);c.stroke();c.fillStyle="#fff";c.fillRect(124,164,8,7)}
+  if(kind==="alien"){c.beginPath();c.arc(128,170,11,.15,Math.PI-.15);c.stroke()}
+  const t=new THREE.CanvasTexture(cv);t.anisotropy=4;FACE[k]=t;return t};
+ const COL={alien:[10273914,14217384],ralien:[10273914,14217384],cat:[15328218,14068108],dog:[13215116,7230532],bunny:[15722975,15186352],duck:[15917734,14257214]};
+ const old=makePet;
+ makePet=function(kind){if(!COL[kind])return old.apply(this,arguments);
+  const e=new THREE.Group,a=COL[kind],n=[],o=c2=>{const m=new THREE.MeshBasicMaterial({color:c2});m.userData.base=new THREE.Color(c2);n.push(m);return m},s=new THREE.Group;e.add(s);e.userData.pet=kind;
+  const ball=(r,col,x,y,z,sx,sy,sz,det,par)=>{const m=new THREE.Mesh(new THREE.IcosahedronGeometry(r,det==null?2:det),o(col));m.position.set(x,y,z);m.scale.set(sx||1,sy||1,sz||1);(par||s).add(m);m.userData.petPart=!0;return m};
+  const legs=[];const hex=c2=>"#"+new THREE.Color(c2).getHexString();
+  const fk=kind==="ralien"?"alien":kind;const head=(r,y,z,sx,sy,sz)=>{const H=ball(r,a[0],0,y,z,sx,sy,sz);
+    /* 얼굴 그림을 머리 앞쪽에 살짝 겹쳐 붙임 */
+    const g=new THREE.SphereGeometry(r*1.018,28,18,Math.PI/2-1.05,2.1,Math.PI/2-.95,1.8);
+    const fm=new THREE.MeshBasicMaterial({map:faceTex(fk,a[0],"#fbf3e8"),transparent:!0,depthWrite:!1,polygonOffset:!0,polygonOffsetFactor:-2});
+    const F=new THREE.Mesh(g,fm);F.position.copy(H.position);F.scale.copy(H.scale);F.renderOrder=2;F.userData.petPart=!0;s.add(F);return H};
+  if(kind==="alien"||kind==="ralien"){
+    ball(.1,a[0],0,.17,0,.95,1.05,.9);head(.18,.4,.02,1.18,.95,1);
+    [-1,1].forEach(sd=>{const st=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,.15,5),o(a[0]));st.position.set(.07*sd,.6,0);st.rotation.z=-.35*sd;s.add(st);ball(.032,a[1],.1*sd,.68,0,1,1,1,1);
+      const arm=new THREE.Mesh(new THREE.CylinderGeometry(.02,.016,.12,6),o(a[0]));arm.geometry.translate(0,-.06,0);arm.position.set(.085*sd,.24,0);arm.rotation.z=.55*sd;s.add(arm);legs.push(arm);ball(.022,a[0],0,-.12,0,1,1,1,1,arm)});
+    e.userData.float=!0}
+  else if(kind==="duck"){
+    ball(.15,a[0],0,.15,-.01,1,.82,1.15);head(.13,.34,.08,1.02,.98,1);
+    const bk=ball(.05,a[1],0,.31,.205,1.35,.45,1.1,1);bk.rotation.x=.1;
+    ball(.05,a[0],0,.2,-.17,.9,.6,.7,1);[-1,1].forEach(sd=>{const w=ball(.07,a[0],.13*sd,.17,-.01,.35,.7,1.1,1);w.rotation.z=.25*sd});
+    [-.055,.055].forEach(x=>{const l=new THREE.Mesh(new THREE.CylinderGeometry(.017,.017,.1,6),o(a[1]));l.geometry.translate(0,-.05,0);l.position.set(x,.1,0);s.add(l);legs.push(l);const f=ball(.025,a[1],0,-.095,.03,1.2,.3,1.6,1,l)})}
+  else{
+    const big=kind==="dog"?1.08:1;
+    ball(.12*big,a[0],0,.13,-.03,1,.88,1.18);
+    const HY=.34*big,HZ=.07;head(.165*big,HY,HZ,1.1,.95,.98);
+    if(kind==="cat")[-1,1].forEach(sd=>{const ear=new THREE.Mesh(new THREE.ConeGeometry(.055,.1,4),o(a[0]));ear.position.set(.1*sd,HY+.15,HZ-.01);ear.rotation.z=-.3*sd;ear.rotation.y=Math.PI/4;s.add(ear);const inr=new THREE.Mesh(new THREE.ConeGeometry(.03,.06,4),o(15771837));inr.position.set(.1*sd,HY+.145,HZ+.018);inr.rotation.z=-.3*sd;inr.rotation.y=Math.PI/4;s.add(inr)});
+    if(kind==="dog")[-1,1].forEach(sd=>{const ear=ball(.06,a[1],.165*sd,HY+.02,HZ-.01,.55,1.35,.8,1);ear.rotation.z=.35*sd});
+    if(kind==="bunny")[-1,1].forEach(sd=>{const ear=ball(.045,a[0],.06*sd,HY+.2,HZ-.02,.75,2.5,.6);ear.rotation.z=-.12*sd;const inr=ball(.028,a[1],.06*sd,HY+.2,HZ+.012,.6,2.1,.25,1);inr.rotation.z=-.12*sd});
+    if(kind==="cat"||kind==="dog"){const tl=new THREE.Mesh(new THREE.CylinderGeometry(.018,.026,.17,6),o(kind==="dog"?a[1]:a[0]));tl.position.set(0,.2,-.18);tl.rotation.x=-.9;s.add(tl);e.userData.tail=tl}
+    else ball(.05,16777215,0,.15,-.16,1,1,1,1);
+    [[-.055,.065],[.055,.065],[-.055,-.085],[.055,-.085]].forEach(([x,z])=>{const l=new THREE.Mesh(new THREE.CylinderGeometry(.032,.029,.11,8),o(a[0]));l.geometry.translate(0,-.055,0);l.position.set(x,.11,z);s.add(l);legs.push(l);const p2=ball(.031,a[0],0,-.11,0,1,.55,1.1,1,l)})}
+  if(kind==="ralien"){let k2=0;n.forEach(m=>{const b=m.userData.base;if(b.r+b.g+b.b<.5||b.r+b.g+b.b>2.7)return;const c2=new THREE.Color().setHSL(.17*k2++%1,.55,.66);m.color.copy(c2);m.userData.base=c2.clone()})}
+  e.traverse(m=>{m.isMesh&&(m.castShadow=!0)});
+  const fr=nearestFree(...Re(kind==="dog"?1.5:.3,kind==="dog"?3.6:1.5))||[30,30],[l,d]=Se(...fr);e.position.set(l,q(l,d),d);h.add(e);tintChar(n);n.forEach(softShade);
+  return{kind,g:e,b:s,legs,basics:n,tk:"",path:[],wait:1+3*Math.random(),hop:0,ph:0,sit:0,pos:new THREE.Vector3(l,0,d)}};
+ /* 이미 있던 반려동물은 새 모양으로 다시 만들기 */
+ try{Object.keys(Qe).forEach(id=>{const P=Qe[id];if(!P||!COL[P.kind])return;const N=makePet(P.kind);N.pos.copy(P.pos);N.g.position.copy(P.g.position);h.remove(P.g);Qe[id]=N})}catch(x){}
+}
+
 })()}catch(e){console.warn("prog ext",e)}
 }
 </script>
