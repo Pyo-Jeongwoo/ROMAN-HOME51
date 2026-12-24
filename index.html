@@ -3144,7 +3144,7 @@ Object.assign(ta,{lgsea2:"M3 17h18M5 17l2-6h10l2 6M9 11V7h6v4M12 3v4",lgrest:"M4
 const LGACT={
  lg_hk:[["마작","lgplay",0,["패가 잘 들어왔어!","하나만 더 오면 돼…","마작 한 판 할래?"]],["TV 보기","lgtv",2,["옛날 드라마 재밌다","채널 좀 돌려 볼까","지지직… 화면이 흔들려"]],["차 끓이기","lgtea",5,["밀크티 만드는 중","주전자 물 끓는 소리 좋다","한 잔 마실래?"]],["바람 쐬기","lglook",6,["간판 불빛 예쁘다","바람이 시원해","저 아래 차 소리 들려"]],["잠","lgsleep",3,[],1]],
  lg_it:[["식사하기","lgtea",0,["토마토가 정말 달아","올리브유 냄새 좋다","한 입만 더!"]],["소파 휴식","lgrest",2,["쿠션 폭신하다","창밖 햇살 따뜻해","여기서 낮잠 자고 싶어"]],["정원 차","lgtea",4,["레몬 향이 나","커피 한 잔 하자","새 소리 들려?"]],["잠","lgsleep",8,[],1]],
- lg_mn:[["모닥불","lgfire",8,[],0,"fire",9],["게르 휴식","lgrest",0,["펠트 벽이 따뜻해","별이 잘 보이겠다","난로 소리 좋다"]],["수테차","lgtea",2,["짭짤하고 고소해","따뜻해서 좋다","한 잔 더 줄래?"]],["말 구경","lglook",6,["말이 날 쳐다봐!","갈기가 멋있다","타 보고 싶어"]],["초원 보기","lglook",7,["끝이 안 보여","바람에 풀이 흔들려","하늘이 엄청 넓다"]],["잠","lgsleep",0,[],1]],
+ lg_mn:[["모닥불 쬐기","lgfire",8,[],0,"fire",9],["수테차","lgtea",2,["짭짤하고 고소해","따뜻해서 좋다","한 잔 더 줄래?"]],["잠","lgsleep",0,[],1]],
  lg_gr:[["침대 휴식","lgsleep",2,["커튼이 살랑살랑","파도 소리 들려","여기 너무 좋다"]],["안뜰 차","lgtea",4,["레몬 케이크 맛있다","햇살이 눈부셔","꽃향기가 나"]],["분수 구경","lglook",3,["물소리 시원해","동전 던져 볼까?","무지개가 보여!"]],["바다 보기","lgsea",8,["바다가 엄청 파래","저기 배가 지나가","노을 보러 또 오자"]],["잠","lgsleep",2,[],1]],
  lg_ch:[["눈싸움","lglook",9,[],0,"snow",10],["체스","lgplay",8,["체크!","음… 어디 두지","한 판 더 하자"]],["불 쬐기","lgfire",0,["손이 녹는다","장작 타는 소리 좋다","코코아 마시고 싶어"],0,"fire"],["책 읽기","lgbook",4,["이 책 재밌다","한 장만 더…","창밖에 눈 온다"]],["눈 구경","lglook",7,["눈사람 만들자!","산이 하얗다","발자국 남기기"]],["잠","lgsleep",2,[],1]],
  lg_an:[["차","lgtea",3,[],0,"",4],["별 보기","lgstar",2,["저게 오리온자리야","유성이다!","오로라가 춤춰"]],["별자리","lgbook",1,["여기랑 여기를 이으면…","별 지도 완성!","새 별자리 이름 짓자"]],["티피 휴식","lgrest",5,["포근한 텐트 속","별 이불 덮고 싶어","조용해서 좋다"]],["보드게임","lgplay",3,["주사위 굴려!","이번엔 내가 이길 거야","한 판 더!"]],["잠","lgsleep",0,[],1]]};
@@ -3224,6 +3224,9 @@ window.__grGoUp=(x,z)=>{const P=ze&&Pe[ze.slot];return P&&P.map==="lg_gr"&&grGoU
 {const mpG=mapPres;mapPres=function(t){const e=mpG(t);e.lv=t.map==="lg_gr"?(t.lv||0):0;e.lwL=t.lwL||0;return e};
  const msyG=mapSync;mapSync=function(t,e){if(e&&e.map==="lg_gr"&&e.lwL===1&&Array.isArray(e.lw2)&&!(t.lwt2&&t.lwt2[0]===e.lw2[0]&&t.lwt2[1]===e.lw2[1])){t.lwt2=[e.lw2[0],e.lw2[1]];lgEnsure("lg_gr");grGoUp(t,e.lw2[0],e.lw2[1]);return}const r=msyG(t,e);return r}}
 window.__lgGoT=(x,z)=>{const P=ze&&Pe[ze.slot];return P&&lgGo(P,LG[P.map],x,z,null)};
+/* 여행지 행동을 같이 있는 사람 화면에도 맞춰 보이게 (모닥불 쬐기·눈싸움 자세 등 2인) */
+{const mpA=mapPres;mapPres=function(t){const e=mpA(t);try{e.lac=LG[t.map]&&t.lact&&!(t.mwp&&t.mwp.length&&!t.lact)?t.lact.n:""}catch(_){}return e};
+ const msA=mapSync;mapSync=function(t,e){const r=msA.apply(this,arguments);try{if(e&&LG[e.map]&&typeof e.lac==="string"){if(!e.lac){t.lact&&t.lact.__rm&&(t.lact=null)}else if(!(t.lact&&t.lact.n===e.lac)){const ac=(LGACT[e.map]||[]).find(a=>a[0]===e.lac);t.lact={l:[],n:e.lac,t:0,said:1,sleep:!!(ac&&ac[4]),snow:!!(ac&&ac[5]==="snow"),fire:!!(ac&&ac[5]==="fire"),__rm:1}}}}catch(_){}return r}}
 
 
 /* ---------- 숙소 6곳 (아이소 디오라마 · 로우폴리 · 단색) ---------- */
