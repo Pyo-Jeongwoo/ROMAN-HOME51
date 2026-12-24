@@ -4761,7 +4761,7 @@ window.__glRevive=()=>{const TK=["map","alphaMap","aoMap","bumpMap","displacemen
  ITEMS.forEach(e=>{if(vt.some(q=>q.id===e.id))return;vt.push(e);const a=new THREE.Group;a.userData.item=e.id;a.userData.mov=e.id;a.userData.n=e.n;try{e.b(a)}catch(x){console.warn("item build",e.id,x)}P.add(a);
   {const b=(new THREE.Box3).setFromObject(a),c=new THREE.Vector3;b.getCenter(c);isFinite(c.x)&&(a.children.forEach(q=>{q.position.x-=c.x;q.position.z-=c.z}),a.position.set(c.x,0,c.z));a.userData.home={x:isFinite(c.x)?c.x:0,z:isFinite(c.z)?c.z:0};a.userData.y0=q(a.userData.home.x,a.userData.home.z)}
   a.visible=!1;xt[e.id]=a;tt.push(a);
-  const sh=document.getElementById("shop");if(sh&&!document.getElementById("b-"+e.id)&&e.set!=="fest"){const rows=[...sh.querySelectorAll(`.row[data-set="${e.set}"]`)],last=rows[rows.length-1],o=document.createElement("div");o.className="row";o.dataset.row=e.id;o.dataset.set=e.set;
+  const sh=document.getElementById("shop");if(sh&&!document.getElementById("b-"+e.id)){const rows=[...sh.querySelectorAll(`.row[data-set="${e.set}"]`)],last=rows[rows.length-1],o=document.createElement("div");o.className="row";o.dataset.row=e.id;o.dataset.set=e.set;
    o.innerHTML=`<img class="th" id="th-${e.id}" alt=""><div><h3>${e.n} <span id="lv-${e.id}"></span></h3><p>${e.d}</p></div><div class="rb"><button class="buy" id="b-${e.id}" data-id="${e.id}"></button><button class="put" id="pu-${e.id}" data-id="${e.id}" hidden></button></div>`;last?last.after(o):sh.appendChild(o)}});
 
  /* ---- 벽지: 가로로 긴 통창 · 바닥: 잔디가 군데군데 깔린 꽃 마루 (벚꽃축제) ---- */
