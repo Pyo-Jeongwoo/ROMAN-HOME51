@@ -3228,6 +3228,17 @@ window.__lgGoT=(x,z)=>{const P=ze&&Pe[ze.slot];return P&&lgGo(P,LG[P.map],x,z,nu
 {const mpA=mapPres;mapPres=function(t){const e=mpA(t);try{e.lac=LG[t.map]&&t.lact&&!(t.mwp&&t.mwp.length&&!t.lact)?t.lact.n:""}catch(_){}return e};
  const msA=mapSync;mapSync=function(t,e){const r=msA.apply(this,arguments);try{if(e&&LG[e.map]&&typeof e.lac==="string"){if(!e.lac){t.lact&&t.lact.__rm&&(t.lact=null)}else if(!(t.lact&&t.lact.n===e.lac)){const ac=(LGACT[e.map]||[]).find(a=>a[0]===e.lac);t.lact={l:[],n:e.lac,t:0,said:1,sleep:!!(ac&&ac[4]),snow:!!(ac&&ac[5]==="snow"),fire:!!(ac&&ac[5]==="fire"),__rm:1}}}}catch(_){}return r}}
 
+/* ---- 여행지에서 앉았을 때(앉기 행동·낚시) 엉덩이가 바로 아래 자리 표면에 닿도록 높이 보정 ---- */
+{const RC=new THREE.Raycaster(),DN=new THREE.Vector3(0,-1,0),BX=new THREE.Box3(),V=new THREE.Vector3(),CV=new THREE.Vector3();
+ const own=m=>{let q=m;while(q){if(Object.values(Pe).some(c=>c&&c.g===q))return!0;q=q.parent}return!1};
+ const msSC=mapStep;mapStep=function(t,e,a){const r=msSC.apply(this,arguments);try{const L=LG[t.map];const seated=L&&L.grp&&t.body&&!(t.mwp&&t.mwp.length)&&!t.lgr&&!t.held&&(t.lsit||(t.lfOn&&t.fs));
+   if(!seated){t.__sc=null;return r}const key=t.lsit?(t.lsit.p?t.lsit.p.join(","):"s")+","+(t.lsit.y||0):"lf"+(t.lfI||0)+(t.lv||0);
+   if(!t.__sc||t.__sc.k!==key)t.__sc={k:key,t:0,dy:0,done:0,last:null};const S=t.__sc;S.t+=e;
+   if(!S.done&&S.t>.9){t.g.updateMatrixWorld(!0);/* 엉덩이 = 몸통(다리·팔 제외) 맨 아래 */let tor=null,tb=1e9;t.body.traverse(o=>{if(o.isMesh&&o.geometry&&o.geometry.type==="LatheGeometry"){BX.setFromObject(o);BX.min.y<tb&&(tb=BX.min.y,tor=o)}});tor?BX.setFromObject(tor):BX.setFromObject(t.body);const butt=BX.min.y;BX.getCenter(CV);
+     RC.set(V.set(CV.x,butt+.12,CV.z),DN);RC.far=.32;const hs=RC.intersectObject(L.grp,!0).filter(hh=>{const m=hh.object;if(!m.isMesh||!m.visible)return!1;const mt=m.material;if(mt&&(mt.transparent||mt.opacity<1))return!1;return!own(m)});
+     if(hs.length){const d=hs[0].point.y-butt-.025;S.dy=Math.abs(d)<.15?d:0}S.done=1}
+   if(S.done&&S.dy){if(S.last!==null&&Math.abs(t.g.position.y-S.last)<1e-6)return r;/* 이미 보정된 값이 그대로면 또 더하지 않음 */t.g.position.y+=S.dy;S.last=t.g.position.y}}catch(x){}return r}}
+
 
 /* ---------- 숙소 6곳 (아이소 디오라마 · 로우폴리 · 단색) ---------- */
 {
@@ -3536,7 +3547,7 @@ LG.lg_it={cam:[.2,.3],zoom:1.75,nodz:1,
    const cab=lgrp(g,CX-1.55,0,CZ-1.75,Math.PI/4);lbox(cab,.9,1.5,.42,OR,0,0,0);lbox(cab,.95,.06,.46,0xd9742a,0,1.5,0);paint(cab,.4,.6,-.22,.1,.22);paint(cab,.4,.6,.22,.1,.22);lbox(cab,.86,.03,.38,0xd9742a,0,.85,.02);for(let i=0;i<4;i++)lcyl(cab,.05,.04,.12,[0xf3efe6,0x8a8a84,0x6a9ac8,0xe8c44a][i],-.3+i*.2,.88,.05,8);P.basket(cab,.25,1.56,0,0xc9a46a,0x6a9a4a);L.ob.push([CX-2.05,CX-1.05,CZ-2.25,CZ-1.25]);
    const ch=P.chest(L,g,CX+1.3,CZ-1.7,-Math.PI*.3,OR,BL,.7);P.kettle(ch,0,.58,0,0x8a5a3a);
    const lt=lgrp(g,CX+.1,0,CZ+.75);lcyl(lt,.55,.55,.06,0x8a5a34,0,.3,0,14);for(let i=0;i<4;i++)lbox(lt,.06,.3,.06,0x6a4228,Math.cos(i*1.57)*.38,0,Math.sin(i*1.57)*.38);lbox(lt,1.15,.01,.32,0xf3efe2,0,.36,0,.3);[[-.2,.1,0xc8622a],[.15,-.12,0x6a8ac8],[.25,.2,0xf3efe6]].forEach(([a,b,c2])=>{lcyl(lt,.1,.07,.05,c2,a,.36,b,10)});P.kettle(lt,-.1,.36,-.2,0x8a5a3a);P.vase(lt,.0,.36,.25,0x6a4228,[0x8a7ad8,0xf3d65a]);L.ob.push([CX-.5,CX+.7,CZ+.15,CZ+1.35]);
-   [[CX+.75,CZ+.95],[CX-.55,CZ+1.05]].forEach(([a,b])=>{lcyl(g,.18,.2,.16,0xd8742a,a,0,b,10);lcyl(g,.16,.18,.04,0xe8c44a,a,.16,b,10)});
+   [[CX+.85,CZ+.9],[CX-.55,CZ+1.05]].forEach(([a,b])=>{lcyl(g,.18,.2,.16,0xd8742a,a,0,b,10);lcyl(g,.16,.18,.04,0xe8c44a,a,.16,b,10)});
    lfx.rug(g,CX+.1,CZ+.75,2.2,1.6,(i,j)=>i===0||j===0||i===9||j===6?BL:Math.abs(i-4.5)+Math.abs(j-3)<2.5?0xe8c44a:(i+j)%2?0xb8322a:OR,10,7,.3);lsph(g,.38,0xf6f2ea,CX+1.1,.03,CZ-.4,1.3,.12,1,2);
    const tap=lgrp(g,CX+Math.sin(Math.PI*1.25)*(R-.12),.45,CZ+Math.cos(Math.PI*1.25)*(R-.12),Math.PI*1.25+Math.PI);lpanel(tap,1.1,.9,10,8,(i,j)=>Math.abs(i-4.5)+Math.abs(j-3.5)<2?0xe8c44a:i===0||j===0||i===9||j===7?BL:0xb8322a,0,0,0,0);
    const fid=lgrp(g,CX-2.25,0,CZ-.9,.4);const fb=lbox(fid,.18,.32,.06,0x8a5a34,0,.05,0);lbox(fid,.03,.75,.03,0x6a4228,0,.37,0);lbox(fid,.08,.1,.06,0x6a4228,0,1.1,0);fid.rotation.z=.15;
@@ -3554,7 +3565,7 @@ LG.lg_it={cam:[.2,.3],zoom:1.75,nodz:1,
    lcyl(g,.25,.22,.22,0x8a6a4a,PEN[1]-.45,0,PEN[2]+.45,8);lcyl(g,.22,.22,.02,0x6ab8d8,PEN[1]-.45,.2,PEN[2]+.45,8);
    const hs=horse(g,3.3,2.3,0);const hc=[(PEN[0]+PEN[1])/2,(PEN[2]+PEN[3])/2],hr=[(PEN[1]-PEN[0])/2-.75,(PEN[3]-PEN[2])/2-.7];let ha=0,hw=0,hstate=0;
    L.anims.push((dt,t)=>{hw-=dt;if(hw<0){hstate=hstate?0:1;hw=hstate?6+Math.random()*4:3+Math.random()*3}const U=hs.userData;if(hstate){ha+=dt*.35;const x=hc[0]+Math.cos(ha)*hr[0],z=hc[1]+Math.sin(ha)*hr[1],dx=-Math.sin(ha)*hr[0],dz=Math.cos(ha)*hr[1];hs.position.set(x,0,z);hs.rotation.y=Math.atan2(dx,dz);const sw=Math.sin(t*7);U.legs.forEach((l,i)=>l.rotation.x=(i===0||i===3?1:-1)*.45*sw);U.neck.rotation.x=.55+.06*Math.sin(t*7);hs.position.y=.03*Math.abs(Math.sin(t*7))}else{U.legs.forEach(l=>l.rotation.x*=.85);U.neck.rotation.x=.55+.5*Math.max(0,Math.sin(t*.7));hs.position.y=0}U.tail.rotation.z=.2*Math.sin(t*2.3)});
-   const fc=lgrp(g,3.4,0,-1.3);for(let i=0;i<8;i++)lsph(fc,.12,0x8a8a84,Math.cos(i*.785)*.4,.03,Math.sin(i*.785)*.4,1,.6,1);[0,1.2,2.4].forEach(a=>{const lg2=lcyl(fc,.05,.05,.5,0x5a3e2a,0,.08,0,6);lg2.rotation.z=Math.PI/2;lg2.rotation.y=a});flame(L,fc,0,.1,0,1);light(L,g,3.4,.7,-1.3,0xff8a3a,.25,1.2,5);L.ob.push([2.95,3.85,-1.75,-.85]);[[2.55,-1.3,0],[4.25,-1.3,Math.PI]].forEach(([x,z,r2])=>{const lg3=lcyl(g,.12,.12,.7,0x7a5a3a,x,.12,z,8);lg3.rotation.x=Math.PI/2;lg3.rotation.z=r2});
+   const fc=lgrp(g,3.4,0,-1.3);for(let i=0;i<8;i++)lsph(fc,.12,0x8a8a84,Math.cos(i*.785)*.4,.03,Math.sin(i*.785)*.4,1,.6,1);[0,1.2,2.4].forEach(a=>{const lg2=lcyl(fc,.05,.05,.5,0x5a3e2a,0,.05+a*.03-.25,0,6);lg2.rotation.z=Math.PI/2;lg2.rotation.y=a});flame(L,fc,0,.1,0,1);light(L,g,3.4,.7,-1.3,0xff8a3a,.25,1.2,5);L.ob.push([2.95,3.85,-1.75,-.85]);[[2.55,-1.3,0],[4.25,-1.3,Math.PI]].forEach(([x,z,r2])=>{const lg3=lcyl(g,.12,.12,.7,0x7a5a3a,x,.115-.35,z,8);lg3.rotation.x=Math.PI/2;lg3.rotation.z=r2});
    [[4.3,-3.3,.4],[-4.4,-3.4,.32]].forEach(([a,b,r])=>{lsph(g,r,0x9a948a,a,.05,b,1.2,.7,1);L.ob.push([a-r,a+r,b-r,b+r])});
    const g2=lgrp(g,6.8,0,-5.6);lcyl(g2,1.3,1.3,1.0,0xe8dcc0,0,0,0,16);lcone(g2,1.4,.9,0xd8ccb0,0,1.0,0,16);lbox(g2,.5,.8,.06,0xb8322a,0,0,1.3);
   }}}
