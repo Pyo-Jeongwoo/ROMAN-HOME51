@@ -4200,6 +4200,12 @@ setInterval(()=>{try{window.__anMobile&&window.__anMobile()}catch(e){}},2000);
    let nb=R.tb+vb*.22,nw=R.tw+vw*.22;L.t&&(nb=Math.max(L.t.th-L.t.tlim,Math.min(L.t.th+L.t.tlim,nb)));nw=Math.max(L.p0,Math.min(L.p1,nw));R.tb=nb;R.tw=nw}R.smp=[];start()};
  addEventListener("pointerup",rel,!0);addEventListener("pointercancel",rel,!0);
  c.domElement.addEventListener("pointerdown",()=>{if(R.on&&!R.drag){R.tb=b;R.tw=w}},!0)}
+/* ---- 창이 가려지거나 다른 창으로 가도 낚시 등 진행이 멈추지 않게: 화면을 못 그리는 동안만 1초마다 계산만 돌림 (그리기 없음) ---- */
+{let lastRaf=performance.now(),lastBg=0;const raf=t=>{lastRaf=performance.now();requestAnimationFrame(raf)};requestAnimationFrame(raf);
+ setInterval(()=>{try{const now=performance.now();if(now-lastRaf<1200){lastBg=0;return}if(!ze||!s)return;
+   const dt=lastBg?Math.min(120,(now-lastBg)/1e3):1;lastBg=now;const STEP=.07,N=Math.ceil(dt/STEP),t0=(typeof Qn!=="undefined"?Qn.elapsedTime:now/1e3);
+   for(let i=0;i<N;i++){const o=t0+i*STEP;Object.values(Pe).forEach(ch=>{try{stepChar(ch,STEP,o)}catch(e){}});try{stepPond(STEP,o)}catch(e){}try{typeof stepLaundry==="function"&&stepLaundry(STEP,o)}catch(e){}try{typeof stepKitchen==="function"&&stepKitchen(STEP,o)}catch(e){}}
+   window.__bgTicks=(window.__bgTicks||0)+1}catch(e){}},1000)}
 
 
 /* ================= 커피바 (외출 › 커피바) · 음료 제조 · 손님 · 소문 · 탐사 ================= */
