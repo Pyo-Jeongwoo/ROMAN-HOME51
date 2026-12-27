@@ -2122,6 +2122,8 @@ const XREC=[
  {id:"pepperchoco",n:"태양 후추 초콜릿",need:{sunpepper:1,choco:3,cream:1,sugar:1},tool:[],sell:520,lock:"exp",hard:2,sk:"blocks",c:[5913130,13127726],where:"사막지대 › 모래바람 협곡",d:"끝맛이 살짝 매콤한 생초콜릿",ln:["초콜릿을 중탕으로 녹이고…","태양 후추를 아주 조금 넣은 뒤…","네모나게 굳혀 잘라서…"]},
  {id:"dewpudding",n:"이슬 꿀 푸딩",need:{dewhoney:2,milk:2,egg:2},tool:[],sell:480,lock:"exp",hard:2,sk:"cup",c:[15782522,16185078],where:"버섯지대 › 이끼 동굴",d:"새벽 이슬처럼 맑은 꿀을 끼얹은 푸딩",ln:["달걀과 우유를 곱게 섞고…","컵에 담아 부드럽게 익힌 뒤…","이슬 꿀을 살짝 끼얹어서…"]},
  {id:"stardustcake",n:"별가루 쉬폰",need:{stardust:2,egg:3,sugar:2,wheat:1,cream:1},tool:["oven","cakepan"],sell:900,lock:"exp",hard:3,sp:1,sk:"dome",c:[14075120,16184318],where:"별빛 섬 › 별똥별 해변",d:"한 입 먹으면 반짝이는 별가루 쉬폰",ln:["별가루를 체에 곱게 치고…","폭신하게 머랭을 올린 뒤…","높은 틀에 구워 식혀서…"]},
+ {id:"moonberryparfait",n:"달빛베리 파르페",need:{moonberry:3,cream:2,milk:1,sugar:1,stardust:1},tool:["piping"],sell:1150,lock:"exp",hard:3,sp:1,sk:"parfait",c:[9468632,3822264],pf:[11506416,16447210,7362744,3822264],top:"pansy",where:"별빛 섬 › 유리 숲",d:"달빛베리를 층층이 담고 노란 꽃잎을 얹은 보랏빛 파르페",ln:["달빛베리를 으깨 보랏빛 층을 깔고…","생크림과 쿠키 부스러기를 번갈아 쌓은 뒤…","동그란 아이스크림에 꽃잎을 얹어서…"]},
+ {id:"glassjellyparfait",n:"유리잎 젤리 파르페",need:{glowmoss:2,moonberry:1,cream:1,sugar:2},tool:[],sell:980,lock:"exp",hard:2,sp:1,sk:"parfait",c:[10418354,15924222],pf:[12118744,16447210,10418354,6997714],top:"leaf",where:"별빛 섬 › 유리 숲",d:"유리잎처럼 투명한 젤리에 빛이끼를 띄운 파르페",ln:["빛이끼를 우려 투명한 젤리를 굳히고…","젤리와 크림을 유리잔에 번갈아 담은 뒤…","유리잎 모양 젤리를 꽂아서…"]},
  {id:"cloudpudding",n:"구름 푸딩",need:{stardust:1,dewhoney:1,milk:2,cream:2},tool:[],sell:820,lock:"exp",hard:3,sp:1,sk:"cup",c:[16185335,14075120],where:"별빛 섬 › 구름 등대",d:"구름처럼 가볍게 흔들리는 푸딩",ln:["우유와 생크림을 데우고…","이슬 꿀로 단맛을 낸 뒤…","별가루를 뿌려 식혀서…"]},
  {id:"honeymadeleine",n:"꿀 마들렌",need:{butter:2,sugar:2,egg:2,wheat:1},tool:["oven"],sell:300,lock:"skill",lv:5,hard:1,sk:"shells",c:[15251558,16111502],d:"조개 모양으로 부푼 버터 꿀 마들렌",ln:["버터를 노릇하게 녹이고…","반죽을 조개 틀에 담은 뒤…","배꼽이 볼록 솟게 구워서…"]},
  {id:"souffle",n:"수플레 팬케이크",need:{egg:3,milk:1,wheat:1,sugar:2,cream:1},tool:[],sell:460,lock:"skill",lv:10,hard:2,sk:"stack",c:[16179888,16774886],d:"구름처럼 폭신하게 부푼 팬케이크",ln:["흰자를 단단하게 휘핑하고…","노른자 반죽에 살살 섞은 뒤…","뚜껑을 덮어 폭신하게 익혀서…"]},
@@ -2129,6 +2131,15 @@ const XREC=[
  {id:"goldparfait",n:"황금 파르페",need:{cream:3,saffron:1,moonberry:2,choco:2,sugar:2},tool:["piping"],sell:1200,lock:"skill",lv:20,sp:1,hard:3,sk:"cup",c:[15909198,9080790],d:"요리의 끝에 다다른 사람만 만드는 파르페",ln:["사프란 크림을 곱게 내리고…","달빛 베리와 초콜릿을 켜켜이 쌓은 뒤…","금빛 크림을 높이 짜 올려서…"]}];
 XREC.forEach(r=>{r.pl=r.pl||15919584;if(!Ni.some(x=>x.id===r.id)){const mi=Ni.findIndex(x=>x.lock==="mystery");mi<0?Ni.push(r):Ni.splice(mi,0,r);al.push(r)}Wi[r.id]=r.d+(r.lock==="exp"?` · ${r.where} 탐사에서 얻는 레시피`:` · 요리 Lv ${r.lv} 보상 레시피`);Ar[r.id]=r.ln});
 const XID=new Set(XREC.map(r=>r.id));
+/* 파르페 모양 (유리잔 · 층 · 아이스크림 · 장식) */
+{const mu3=makeSweet;makeSweet=function(t){const e=al.find(z=>z.id===t);if(!e||e.sk!=="parfait")return mu3(t);const a=new THREE.Group,B=c=>new THREE.MeshBasicMaterial({color:c}),G=new THREE.MeshBasicMaterial({color:15265016,transparent:!0,opacity:.35}),n=(geo,m,x,y,z)=>{const i=new THREE.Mesh(geo,typeof m==="number"?B(m):m);i.position.set(x||0,y||0,z||0);a.add(i);return i};
+ const P=e.pf||[e.c[0],16447210,e.c[1],e.c[0]];n(new THREE.CylinderGeometry(.11,.12,.015,12),G,0,.008,0);n(new THREE.CylinderGeometry(.014,.014,.12,6),G,0,.075,0);n(new THREE.CylinderGeometry(.17,.06,.28,14,1,!0),G,0,.27,0);
+ n(new THREE.CylinderGeometry(.08,.062,.06,12),P[2],0,.16,0);n(new THREE.CylinderGeometry(.11,.08,.06,12),13145946,0,.22,0);n(new THREE.CylinderGeometry(.135,.11,.07,12),P[1],0,.285,0);n(new THREE.CylinderGeometry(.155,.135,.06,12),P[0],0,.35,0);
+ for(let i=0;i<6;i++){n(new THREE.SphereGeometry(.022,6,5),P[3],Math.cos(i)*.12,.36+(i%2)*.02,Math.sin(i)*.12)}
+ n(new THREE.SphereGeometry(.11,12,10),P[0],0,.44,0).scale.y=.92;
+ if(e.top==="pansy"){for(let i=0;i<5;i++){const l=n(new THREE.SphereGeometry(.045,8,6),15258714,Math.cos(i*1.256)*.045,.56,Math.sin(i*1.256)*.045);l.scale.set(1,.35,1)}n(new THREE.SphereGeometry(.02,6,5),9062970,0,.575,0)}
+ else{for(let i=0;i<2;i++){const l=n(new THREE.SphereGeometry(.06,8,6),new THREE.MeshBasicMaterial({color:P[3],transparent:!0,opacity:.75}),-.03+i*.06,.58,0);l.scale.set(.35,1.1,.12);l.rotation.z=i?-.5:.5}}
+ return a}}
 XREC.forEach(r=>{const x=Ni.find(y=>y.id===r.id);if(x&&x!==r){x.lock=r.lock;x.where=r.where;r.lv&&(x.lv=r.lv);delete x.sp}});
 /* 탐사 전용 특별 버섯: 도감에 올리면 농장에서도 가끔 자랍니다 */
 const XSH=[{id:"lanternshroom",n:"등불버섯",r:3,min:3,max:7,p:520,g:420,cap:15778912,stem:15984335,sh:"round",where:"운하 › 곤돌라 선착장",d:"밤 물가를 은은하게 밝히는 버섯."},
@@ -2309,7 +2320,7 @@ const MAPS=[
   {id:"forest",n:"거대버섯 숲",d:"지붕만 한 버섯 아래 깊은 숲. 송로버섯이 묻혀 있습니다.",cost:14000,pre:[100,180],coin:[280,450],pool:[["choco",1,2,4],["matcha",1,2,4],["cream",1,2,4],["morel",1,1,2],["truffle",1,1,1.5],["moonshade",1,1,1]],recs:["trufflecheese"]}]},
  {id:"star",n:"별빛 섬",ab:"별섬",col:"#8f84b8",cost:0,frag:7,ucost:6000,hidden:1,d:"지도 조각을 맞춰야 갈 수 있는 밤하늘의 섬.",subs:[
   {id:"beach",n:"별똥별 해변",d:"밤마다 별똥별이 떨어져 모래가 반짝입니다.",cost:0,pre:[50,100,180],coin:[260,420],pool:[["starsalt",1,2,4],["condensed",1,2,4],["stardust",1,1,2.5],["starcap",1,1,.8]],recs:["stardustcake"]},
-  {id:"glass",n:"유리 숲",d:"나뭇잎이 유리처럼 투명한 고요한 숲.",cost:8000,pre:[100,180],coin:[320,500],pool:[["moonberry",1,2,4],["glowmoss",1,2,4],["saffron",1,1,2],["stardust",1,1,2.5]]},
+  {id:"glass",n:"유리 숲",d:"나뭇잎이 유리처럼 투명한 고요한 숲.",cost:8000,pre:[100,180],coin:[320,500],pool:[["moonberry",1,2,4],["glowmoss",1,2,4],["saffron",1,1,2],["stardust",1,1,2.5]],recs:["moonberryparfait","glassjellyparfait"]},
   {id:"tower",n:"구름 등대",d:"구름 위에 떠 있는 오래된 등대.",cost:15000,pre:[100,180],coin:[380,600],pool:[["cream",1,2,4],["vanilla",1,1,3],["dewhoney",1,1,3],["stardust",1,2,3],["starcap",1,1,1]],recs:["cloudpudding"]}]}];
 
 const UPS=[["loot","수확 보따리","재료 양·코인 +8%"],["speed","지름길","탐사 시간 −5%"]],UP_MAX=5,UP_MUL=[1,2.2,3.8,6,9];
@@ -4388,7 +4399,8 @@ const BI=[
  ["b_bean","원두","#5a3420",40,[1,0,0,3]],["b_water","온수","#cfe4ec",0,[3,0,0,0]],["b_milk","우유","#f3efe6",25,[1,0,1,0]],["b_ice","얼음","#bfe0ee",10,[0,3,0,0]],
  ["b_syrup","시럽","#e8c46a",20,[0,0,3,0]],["b_choco","초코 소스","#6a3a22",30,[0,0,2,1]],["b_caramel","카라멜","#c8783a",30,[0,0,3,0]],["b_cream","생크림","#fbf6ea",35,[0,1,2,0]],
  ["b_matcha","녹차 가루","#7aa84a",45,[1,0,0,2]],["b_cinna","시나몬","#a8602a",25,[1,0,1,1]],["b_lemon","레몬","#f3e05a",20,[0,1,0,1]],["b_mint","민트","#5ac88a",20,[0,2,0,0]],
- ["b_soda","탄산수","#d8f0f4",15,[0,2,0,0]],["b_rum","럼","#c89048",80,[1,0,1,2]],["b_gin","진","#e8f2f4",80,[0,1,0,2]],["b_whisky","위스키","#b8702a",100,[2,0,0,2]],["b_kahlua","커피 리큐르","#3a2214",90,[0,0,2,2]]];
+ ["b_soda","탄산수","#d8f0f4",15,[0,2,0,0]],["b_rum","럼","#c89048",80,[1,0,1,2]],["b_gin","진","#e8f2f4",80,[0,1,0,2]],["b_whisky","위스키","#b8702a",100,[2,0,0,2]],["b_kahlua","커피 리큐르","#3a2214",90,[0,0,2,2]],
+ ["b_icecream","아이스크림","#f6ecd8",40,[0,3,2,0]],["b_berry","베리","#c83a4a",35,[0,1,2,0]],["b_granola","그래놀라","#c89a5a",25,[1,0,1,0]]];
 /* 희귀 재료 (탐사에서만 · 저장고 RARE 로 보관) */
 const BR=[["r_geisha","게이샤 원두","#8a5a2a",[1,0,1,3]],["r_vbean","바닐라 빈","#3a2a1a",[0,0,3,0]],["r_curacao","블루 큐라소","#3a8ad8",[0,1,2,1]],["r_starsyrup","별빛 시럽","#b8a8f0",[0,1,3,0]],["r_flowerhoney","꽃꿀","#f3c84a",[1,0,3,0]],["r_goldleaf","금박","#e8c44a",[0,0,0,0]]];
 BR.forEach(([k,n,c])=>{try{RARE[k]||(RARE[k]=[n,c])}catch(e){}});
@@ -4436,13 +4448,20 @@ const DR=[
  ["irish","아이리시 커피","cocktail",["b_whisky","b_bean","b_cream"],150,"#5a3a24","cup","guest",["위스키를 잔에 데우고…", "진한 커피를 부은 뒤…", "생크림을 숟가락 등으로 띄워서…"]],
  ["conpanna","카라멜 콘파냐","coffee",["b_bean","b_caramel","b_cream"],110,"#b07a46","cup","guest",["에스프레소를 짧게 내리고…", "카라멜을 한 바퀴 두른 뒤…", "생크림을 소복이 올려서…"]],
  ["matchacream","말차 크림 라떼","coffee",["b_matcha","b_cream","b_milk"],110,"#a8c47a","mug","guest",["말차를 곱게 풀어 내리고…", "우유를 부드럽게 데운 뒤…", "크림을 얹어 층을 내서…"]]
+,
+ ["berryparfait","베리 파르페","parfait",["b_berry","b_icecream","b_granola"],150,"#d84a5a","parfait","start",["잔 바닥에 그래놀라를 깔고…", "베리를 층층이 쌓은 뒤…", "아이스크림을 동그랗게 올려서…"]],
+ ["chocoparfait","초코 파르페","parfait",["b_choco","b_icecream","b_granola"],150,"#6a3a22","parfait","start",["초코 소스를 잔에 두르고…", "그래놀라와 크림을 번갈아 담은 뒤…", "초코 아이스크림을 얹어서…"]],
+ ["matchaparfait","말차 파르페","parfait",["b_matcha","b_icecream","b_cream"],190,"#8ab85a","parfait","secret",["말차를 곱게 풀어 층을 내고…", "생크림을 부드럽게 올린 뒤…", "말차 아이스크림에 잎을 꽂아서…"]],
+ ["caramelparfait","카라멜 푸딩 파르페","parfait",["b_caramel","b_icecream","b_milk"],195,"#d8963a","parfait","secret",["카라멜을 바닥에 붓고…", "푸딩과 우유 크림을 쌓은 뒤…", "아이스크림 위에 푸딩을 얹어서…"]]
 ];
 const DRK={};DR.forEach(r=>{DRK[r[0]]={id:r[0],n:r[1],ty:r[2],ing:r[3],p:r[4],c:r[5],gl:r[6],lock:r[7],ln:r[8]}});
 const MYST={id:"mystery_drink",n:"정체불명 음료",ty:"coffee",ing:[],p:5,c:"#7a6a5a",gl:"cup",ln:["이것저것 넣고…", "휘휘 저은 뒤…", "일단 잔에 담아서…"]};
 const recKnown=id=>{const r=DRK[id];return!!r&&(r.lock==="start"||!!(BS().rec||{})[id])};
 const sortKey=a=>a.slice().sort().join("+");const RECBY={};Object.values(DRK).forEach(r=>{RECBY[sortKey(r.ing)]=r.id});
-const hillOK=m=>m&&DRK[m]&&DRK[m].lock==="hill"&&!recKnown(m)?null:m;
-const DDESC={"espresso": "작은 잔에 진하게 뽑아낸 커피의 기본. 짧고 강렬한 한 모금.", "americano": "에스프레소에 뜨거운 물을 더해 부드럽게 늘린 담백한 커피.", "iceame": "얼음 위에 샷을 부어 깔끔하고 시원하게 즐기는 커피.", "latte": "샷에 따뜻한 우유를 듬뿍 더한 고소하고 부드러운 커피.", "cappuccino": "우유 거품을 풍성하게 올려 가볍고 폭신한 커피.", "mocha": "초코 소스와 우유가 어우러진 달콤 쌉싸름한 커피.", "caramelmac": "카라멜의 달콤함이 우유 위에 층을 이루는 커피.", "einspanner": "진한 커피 위에 차가운 생크림을 두툼하게 얹은 빈의 커피.", "cinnalatte": "시나몬 향이 은은하게 퍼지는 따뜻한 라떼.", "matchalatte": "쌉싸름한 녹차와 우유가 만난 초록빛 라떼.", "vanillalatte": "바닐라 빈의 달콤한 향을 우유에 담은 라떼.", "geisha": "꽃향기가 나는 귀한 게이샤 원두를 천천히 내린 한 잔.", "mojito": "민트와 럼, 탄산이 어우러진 청량한 칵테일.", "highball": "위스키에 탄산수를 채워 가볍게 마시는 칵테일.", "gintonic": "진과 탄산수에 레몬을 더한 깔끔하고 쌉쌀한 칵테일.", "espmartini": "커피 리큐르와 샷을 흔들어 만든 어른의 커피 칵테일.", "whiterussian": "커피 리큐르에 크림을 띄운 부드럽고 달콤한 칵테일.", "bluehawaii": "블루 큐라소로 바다색을 낸 열대풍 칵테일.", "starlight": "별빛 시럽이 반짝이는 진 칵테일. 밤에 어울리는 맛.", "goldrush": "위스키에 꽃꿀과 레몬을 섞은 달콤새콤한 칵테일.", "goldespresso": "게이샤 샷 위에 금박을 띄운 가장 호사스러운 에스프레소.", "fogcream": "게이샤 샷에 안개처럼 고운 크림을 올린 언덕의 라떼.", "honeyvanilla": "바닐라 빈과 꽃꿀이 어우러진 포근한 단맛의 라떼.", "moonlatte": "별빛 시럽으로 은은한 보랏빛을 낸 달밤의 라떼.", "geishatonic": "탄산수 위에 게이샤 샷을 띄운 상큼한 커피 토닉.", "harborfizz": "블루 큐라소와 레몬, 탄산이 파도치는 부두의 칵테일.", "goldnight": "진에 별빛 시럽과 금박을 띄운 반짝이는 밤의 칵테일.", "flowercinna": "꽃꿀의 단맛과 시나몬 향이 어우러진 따뜻한 라떼.", "lighthouse": "푸른 큐라소 위에 별빛 시럽이 빛나는 럼 칵테일.", "woodroast": "장작불에 볶은 듯 고소한 카라멜 향의 진한 라떼.", "vanillaein": "바닐라 향 생크림을 소복이 얹은 아인슈페너.", "mintmocha": "초코와 민트가 만난 상쾌하고 달콤한 라떼.", "lemonade": "레몬과 시럽에 탄산수를 채운 새콤달콤한 에이드.", "irish": "위스키를 넣은 커피에 크림을 띄운 따뜻한 칵테일.", "conpanna": "에스프레소에 카라멜과 생크림을 올린 작은 디저트 커피.", "matchacream": "말차 라떼 위에 부드러운 크림층을 얹은 한 잔.", "mystery_drink": "무엇을 섞었는지 아무도 모르는 수상한 한 잔."};
+const hillOK=m=>m&&DRK[m]&&(DRK[m].lock==="hill"||DRK[m].lock==="secret")&&!recKnown(m)?null:m;
+const DDESC={"berryparfait":"그래놀라 위에 베리와 아이스크림을 층층이 쌓은 새콤달콤한 파르페.","chocoparfait":"초코 소스와 그래놀라, 초코 아이스크림이 겹겹이 들어간 파르페.","matchaparfait":"쌉싸름한 말차 층과 생크림, 말차 아이스크림을 올린 특별 파르페.","caramelparfait":"카라멜 푸딩을 통째로 얹은 달콤하고 부드러운 특별 파르페.","espresso": "작은 잔에 진하게 뽑아낸 커피의 기본. 짧고 강렬한 한 모금.", "americano": "에스프레소에 뜨거운 물을 더해 부드럽게 늘린 담백한 커피.", "iceame": "얼음 위에 샷을 부어 깔끔하고 시원하게 즐기는 커피.", "latte": "샷에 따뜻한 우유를 듬뿍 더한 고소하고 부드러운 커피.", "cappuccino": "우유 거품을 풍성하게 올려 가볍고 폭신한 커피.", "mocha": "초코 소스와 우유가 어우러진 달콤 쌉싸름한 커피.", "caramelmac": "카라멜의 달콤함이 우유 위에 층을 이루는 커피.", "einspanner": "진한 커피 위에 차가운 생크림을 두툼하게 얹은 빈의 커피.", "cinnalatte": "시나몬 향이 은은하게 퍼지는 따뜻한 라떼.", "matchalatte": "쌉싸름한 녹차와 우유가 만난 초록빛 라떼.", "vanillalatte": "바닐라 빈의 달콤한 향을 우유에 담은 라떼.", "geisha": "꽃향기가 나는 귀한 게이샤 원두를 천천히 내린 한 잔.", "mojito": "민트와 럼, 탄산이 어우러진 청량한 칵테일.", "highball": "위스키에 탄산수를 채워 가볍게 마시는 칵테일.", "gintonic": "진과 탄산수에 레몬을 더한 깔끔하고 쌉쌀한 칵테일.", "espmartini": "커피 리큐르와 샷을 흔들어 만든 어른의 커피 칵테일.", "whiterussian": "커피 리큐르에 크림을 띄운 부드럽고 달콤한 칵테일.", "bluehawaii": "블루 큐라소로 바다색을 낸 열대풍 칵테일.", "starlight": "별빛 시럽이 반짝이는 진 칵테일. 밤에 어울리는 맛.", "goldrush": "위스키에 꽃꿀과 레몬을 섞은 달콤새콤한 칵테일.", "goldespresso": "게이샤 샷 위에 금박을 띄운 가장 호사스러운 에스프레소.", "fogcream": "게이샤 샷에 안개처럼 고운 크림을 올린 언덕의 라떼.", "honeyvanilla": "바닐라 빈과 꽃꿀이 어우러진 포근한 단맛의 라떼.", "moonlatte": "별빛 시럽으로 은은한 보랏빛을 낸 달밤의 라떼.", "geishatonic": "탄산수 위에 게이샤 샷을 띄운 상큼한 커피 토닉.", "harborfizz": "블루 큐라소와 레몬, 탄산이 파도치는 부두의 칵테일.", "goldnight": "진에 별빛 시럽과 금박을 띄운 반짝이는 밤의 칵테일.", "flowercinna": "꽃꿀의 단맛과 시나몬 향이 어우러진 따뜻한 라떼.", "lighthouse": "푸른 큐라소 위에 별빛 시럽이 빛나는 럼 칵테일.", "woodroast": "장작불에 볶은 듯 고소한 카라멜 향의 진한 라떼.", "vanillaein": "바닐라 향 생크림을 소복이 얹은 아인슈페너.", "mintmocha": "초코와 민트가 만난 상쾌하고 달콤한 라떼.", "lemonade": "레몬과 시럽에 탄산수를 채운 새콤달콤한 에이드.", "irish": "위스키를 넣은 커피에 크림을 띄운 따뜻한 칵테일.", "conpanna": "에스프레소에 카라멜과 생크림을 올린 작은 디저트 커피.", "matchacream": "말차 라떼 위에 부드러운 크림층을 얹은 한 잔.", "mystery_drink": "무엇을 섞었는지 아무도 모르는 수상한 한 잔."};
+const PFL={berryparfait:[0xe8586a,0xfbf6ea,0xb8203a],chocoparfait:[0x8a5a3a,0xfbf6ea,0x4a2414],matchaparfait:[0x9ac86a,0xfbf6ea,0x6a9a3a],caramelparfait:[0xe8b060,0xfbf6ea,0xc8782a]};
+const PFS={berryparfait:0xf3b8c8,chocoparfait:0x7a4a2a,matchaparfait:0xa8d07a,caramelparfait:0xf6e2b0};
 const QMUL=[.4,1,1.3,1.8,2.6],QN=["정체불명","보통","훌륭","환상","레전더리"];
 
 /* ---- 음료 · 재료 미리보기: 로우폴리 3D 렌더 (도감·레시피·보관함·주문 공통) ---- */
@@ -4459,7 +4478,7 @@ const tBox=(g,w,h,d,c,x,y,z,o)=>tMesh(g,new THREE.BoxGeometry(w,h,d),c,x,(y||0)+
 const tSph=(g,r,c,x,y,z,sx,sy,sz,det)=>{const m=tMesh(g,new THREE.IcosahedronGeometry(r,det||0),c,x,y,z);m.scale.set(sx||1,sy||1,sz||1);return m};
 const GLASS=()=>thMat(0xdcefF4,{transparent:!0,opacity:.38,roughness:.15});
 const lighten=(c,k)=>{const C=new THREE.Color(c);C.lerp(new THREE.Color(0xffffff),k);return C.getHex()};
-const DECO={espresso:"crema",americano:"",iceame:"ice",latte:"art",cappuccino:"foam",mocha:"whip",caramelmac:"caramel",einspanner:"cream",cinnalatte:"cinna",matchalatte:"art",vanillalatte:"vanilla",geisha:"",mojito:"mint",highball:"lemon",gintonic:"lime",espmartini:"beans",whiterussian:"ice",bluehawaii:"umbrella",starlight:"star",goldrush:"lemon",goldespresso:"gold",mystery_drink:"bubble"};
+const DECO={berryparfait:"berries",chocoparfait:"wafer",matchaparfait:"leaf",caramelparfait:"pudding",espresso:"crema",americano:"",iceame:"ice",latte:"art",cappuccino:"foam",mocha:"whip",caramelmac:"caramel",einspanner:"cream",cinnalatte:"cinna",matchalatte:"art",vanillalatte:"vanilla",geisha:"",mojito:"mint",highball:"lemon",gintonic:"lime",espmartini:"beans",whiterussian:"ice",bluehawaii:"umbrella",starlight:"star",goldrush:"lemon",goldespresso:"gold",mystery_drink:"bubble"};
 const drinkModel=(r)=>g=>{const col=new THREE.Color(r.c).getHex(),gl=r.gl,dc=DECO[r.id]||"";let top=0,rim=.2;
  if(gl==="cup"){tCyl(g,.42,.42,.04,0xf6f1e8,0,0,0,10);tCyl(g,.3,.2,.32,0xfbf8f2,0,.04,0,10);tCyl(g,.26,.26,.02,col,0,.35,0,10);const h=tMesh(g,new THREE.TorusGeometry(.09,.03,4,8),0xfbf8f2,.33,.2,0);top=.37;rim=.26}
  else if(gl==="mug"){tCyl(g,.27,.25,.5,0xfbf8f2,0,0,0,10);tCyl(g,.24,.24,.02,col,0,.47,0,10);const h=tMesh(g,new THREE.TorusGeometry(.13,.04,4,8),0xfbf8f2,.3,.25,0);top=.49;rim=.24}
@@ -4467,6 +4486,9 @@ const drinkModel=(r)=>g=>{const col=new THREE.Color(r.c).getHex(),gl=r.gl,dc=DEC
   if(dc!=="umbrella"&&dc!=="star"){for(let i=0;i<3;i++)tBox(g,.12,.12,.12,thMat(0xeef8fb,{transparent:!0,opacity:.7}),-.06+i*.07,.5+((i%2)*.06),(i-1)*.06).rotation.set(.3*i,.5*i,.2)}
   const st=tCyl(g,.018,.018,.7,[0xe85a4a,0x2a2a2a,0xf3efe6][r.id.length%3],.08,.45,0,6);st.rotation.z=-.25}
  else if(gl==="martini"){tCyl(g,.2,.2,.03,GLASS(),0,0,0,10);tCyl(g,.025,.025,.4,GLASS(),0,.03,0,6);tCyl(g,.38,.02,.34,GLASS(),0,.43,0,8);tCyl(g,.33,.02,.29,thMat(col,{transparent:!0,opacity:.92}),0,.45,0,8);top=.74;rim=.33}
+ else if(gl==="parfait"){tCyl(g,.2,.22,.03,GLASS(),0,0,0,10);tCyl(g,.03,.03,.22,GLASS(),0,.03,0,6);tCyl(g,.3,.1,.5,thMat(0xeef6f8,{transparent:!0,opacity:.22,depthWrite:!1}),0,.25,0,10);
+  const L=PFL[r.id]||[lighten(col,.3),0xfbf6ea,col];tCyl(g,.13,.105,.11,thMat(L[2]),0,.27,0,10);tCyl(g,.19,.13,.13,thMat(0xc8955a),0,.38,0,10);tCyl(g,.24,.19,.13,thMat(L[1]),0,.51,0,10);tCyl(g,.27,.24,.1,thMat(L[0],{transparent:!0,opacity:.95}),0,.64,0,10);
+  tSph(g,.2,PFS[r.id]||0xf6ecd8,0,.78,0,1,.9,1);tSph(g,.12,0xfbf8f2,.05,.95,0,1,1,1);top=1.02;rim=.27}
  else{tCyl(g,.28,.26,.42,GLASS(),0,0,0,8);tCyl(g,.25,.23,.28,thMat(col,{transparent:!0,opacity:.92}),0,.04,0,8);if(dc!=="")tBox(g,.22,.2,.22,thMat(0xeef8fb,{transparent:!0,opacity:.75}),0,.22,0).rotation.set(.2,.6,.1);top=.33;rim=.24}
  const T=top;
  if(dc==="crema")tCyl(g,rim*.95,rim*.95,.015,0xc8905a,0,T,0,10);
@@ -4483,11 +4505,19 @@ const drinkModel=(r)=>g=>{const col=new THREE.Color(r.c).getHex(),gl=r.gl,dc=DEC
  if(dc==="umbrella"){const u=new THREE.Group;u.position.set(.1,T+.2,0);u.rotation.z=-.3;g.add(u);tCyl(u,.012,.012,.36,0xf3efe6,0,-.3,0,4);tMesh(u,new THREE.ConeGeometry(.2,.1,8),0xe85a8a,0,.08,0);tSph(g,.05,0xd8202a,-.08,T+.04,.05,1,1,1,1)}
  if(dc==="star"){const sh=new THREE.Shape();for(let i=0;i<10;i++){const a=i/10*Math.PI*2-Math.PI/2,rr=i%2?.05:.12;i?sh.lineTo(Math.cos(a)*rr,Math.sin(a)*rr):sh.moveTo(Math.cos(a)*rr,Math.sin(a)*rr)}const m=tMesh(g,new THREE.ExtrudeGeometry(sh,{depth:.03,bevelEnabled:!1}),thMat(0xf6d84a,{emissive:0xb89a2a,emissiveIntensity:.4}),rim*.7,T+.14,0);m.rotation.y=.4}
  if(dc==="gold")for(let i=0;i<6;i++)tBox(g,.05,.008,.05,thMat(0xe8c040,{metalness:.6,roughness:.3}),Math.cos(i)*.12,T+.012,Math.sin(i*2)*.1).rotation.y=i;
- if(dc==="bubble")for(let i=0;i<4;i++)tSph(g,.04+i*.01,lighten(col,.4),-.1+i*.07,T+.04+i%2*.03,0,1,1,1,1)};
+ if(dc==="bubble")for(let i=0;i<4;i++)tSph(g,.04+i*.01,lighten(col,.4),-.1+i*.07,T+.04+i%2*.03,0,1,1,1,1);
+ if(dc==="cherry"){tSph(g,.075,0xc8202a,.03,T+.05,0,1,1,1);const st=tCyl(g,.008,.008,.16,0x3a6a2a,.05,T+.15,0,4);st.rotation.z=-.3}
+ if(dc==="berries"){[[-.06,0,.03],[.06,0,-.02],[0,.04,.05]].forEach(([x,y,z],i)=>tSph(g,.055,i===1?0x3a4ab8:0xd8344a,x,T+.03+y,z,1,1.1,1))}
+ if(dc==="wafer"){const w=tBox(g,.05,.22,.1,0xe8c88a,-.05,T+.06,0);w.rotation.z=.35;tSph(g,.04,0x5a2a14,.07,T+.03,.04,1,1,1)}
+ if(dc==="leaf"){for(let i=0;i<2;i++){const l=tSph(g,.07,0x5aa84a,-.03+i*.07,T+.04,0,1,.3,.6);l.rotation.z=i?-.6:.6}tSph(g,.04,0xfbf8f2,0,T+.08,.05,1,1,1)}
+ if(dc==="pudding"){tCyl(g,.09,.11,.1,0xf3d07a,0,T,0,10);tCyl(g,.09,.09,.02,0x8a4a1a,0,T+.1,0,10)}};
 const drinkThumb=(id,big,gray)=>{const r=DRK[id]||(id==="mystery_drink"?MYST:null)||MYST;return thRender("d:"+r.id+(gray?":g":""),drinkModel(Object.assign({},r,{id:r.id})),128,gray)};
 /* 재료 아이콘 */
 const ING3={b_bean:"sack",b_water:"kettle",b_milk:"carton",b_cream:"carton",b_ice:"ice",b_syrup:"pump",b_choco:"sauce",b_caramel:"sauce",b_matcha:"tin",b_cinna:"sticks",b_lemon:"lemon",b_mint:"mint",b_soda:"soda",b_rum:"liquor",b_gin:"liquor",b_whisky:"whisky",b_kahlua:"liquor",r_geisha:"sack",r_vbean:"pods",r_curacao:"liquor",r_starsyrup:"star",r_flowerhoney:"honey",r_goldleaf:"gold"};
 const ingModel=I=>g=>{const c=new THREE.Color(I.c).getHex(),t=ING3[I.k]||"tin";
+ if(I.k==="b_icecream"){tCyl(g,.34,.3,.36,0xfbf8f2,0,0,0,12);tCyl(g,.35,.35,.04,0x9ad0e8,0,.36,0,12);tSph(g,.24,0xf6ecd8,-.06,.48,0,1,.8,1);tSph(g,.2,0xf3b8c8,.12,.5,.06,1,.8,1);return}
+ if(I.k==="b_berry"){tCyl(g,.34,.3,.16,0xfbf8f2,0,0,0,12);[[0,.22,0],[.14,.2,.08],[-.13,.2,.06],[.05,.22,-.13],[-.06,.34,0],[.08,.33,.04]].forEach(([x,y,z],i)=>{tSph(g,.11,i%3===2?0x3a4ab8:0xd8344a,x,y,z,1,1.1,1);i%3!==2&&tMesh(g,new THREE.ConeGeometry(.06,.05,5),0x4a9a3a,x,y+.11,z)});return}
+ if(I.k==="b_granola"){tCyl(g,.28,.28,.56,0xd8c098,0,0,0,10);tCyl(g,.29,.29,.2,0xb85a3a,0,.2,0,10);tCyl(g,.2,.2,.06,0xc8a878,0,.56,0,10);for(let i=0;i<5;i++)tSph(g,.05,0xb8843a,Math.cos(i*1.3)*.1,.62,Math.sin(i*1.3)*.1,1.2,.6,1);return}
  if(t==="sack"){tCyl(g,.3,.36,.5,0xc8a878,0,0,0,7);tCyl(g,.3,.2,.12,0xb89868,0,.5,0,7);for(let i=0;i<6;i++)tSph(g,.06,c,Math.cos(i)*.18,.55+.03*(i%2),Math.sin(i)*.14,1.1,.6,.8);I.rare&&tSph(g,.05,thMat(0xf6e08a,{emissive:0xd8b84a,emissiveIntensity:.6}),.28,.7,.1)}
  else if(t==="kettle"){tSph(g,.32,0xc8ccd0,0,.28,0,1,.8,1,1);tCyl(g,.12,.18,.12,0xc8ccd0,0,.5,0,8);const sp=tCyl(g,.04,.06,.3,0xc8ccd0,.32,.25,0,6);sp.rotation.z=-1;tMesh(g,new THREE.TorusGeometry(.2,.03,4,10,Math.PI),0x2a2a2a,0,.62,0)}
  else if(t==="carton"){tBox(g,.34,.56,.34,0xfbf8f2,0,0,0);tBox(g,.36,.18,.36,I.k==="b_cream"?0xe8a8b8:0x7ab0d8,0,.18,0);const r=tBox(g,.34,.14,.24,0xfbf8f2,0,.56,0);r.rotation.x=0;tBox(g,.34,.04,.04,0xfbf8f2,0,.7,0)}
@@ -4570,7 +4600,7 @@ const renderBar0=()=>{const e=$b("barDlg");if(!e||!e.classList.contains("on"))re
    <button type="button" class="btn ckbtn ckgoWide" data-bbrew="1" ${full?"":`disabled data-why="재료 3개를 먼저 넣어 주십시오"`}>${full?"만들기":sl.length?`재료를 ${3-sl.length}개 더 넣어 주십시오`:"재료를 넣으면 만들 수 있습니다"}</button>
    <details class="cksd" id="barSd"${sOpen?" open":""}><summary class="ckh">재료 창고 <small>${list.length}종</small></summary>${list.length?`<div class="ckstore">${list.map(k=>{const u=slots.filter(x=>x===k).length,n=ingCnt(k),inf=k==="b_water";return`<button class="ckin${u?" used":""}" data-bpick="${k}" ${(!inf&&u>=n)||full?`disabled data-why="${full?"재료 칸이 다 찼습니다":"남은 재료가 없습니다"}"`:""}><img src="${ingIcon(k)}" alt=""><b>${escB(ING[k].n)}${u?` <em class="cku">×${u}</em>`:""}</b><small>${inf?"무한":(n-u)+"개 남음"}</small></button>`}).join("")}</div>`:'<p class="small sempty">재료가 없습니다. 재료 사기에서 사 주십시오.</p>'}</details>`;
   const sd=$b("barSd");sd&&sd.addEventListener("toggle",()=>{try{localStorage.setItem("bar_sopen",sd.open?"1":"0")}catch(x){}})}
- else if(tab==="rec"){B.innerHTML=`<div class="rbook">${Object.values(DRK).map(r=>{const kn=recKnown(r.id);return kn?`<article class="rpage"><div class="rpimg"><img src="${drinkThumb(r.id)}" alt=""></div><div class="rptx"><h3>${escB(r.n)} <small class="bty">${r.ty==="coffee"?"커피":"칵테일"}</small></h3><p class="rpd">${escB(DDESC[r.id]||"")}</p><p class="rpl"><b>재료</b> ${r.ing.map(k=>`<span class="${ingCnt(k)>=1?"":"no"}">${escB(ING[k].n)}</span>`).join(" · ")}</p><p class="rpl btgs">${tgTxt(r.id)}</p><p class="rpl"><b>가격</b> ${r.p} 코인</p></div></article>`:`<article class="rpage locked"><div class="rpimg"><img src="${drinkThumb(r.id,0,1)}" alt=""></div><div class="rptx"><h3>???</h3><p class="rpl muted">${r.lock==="hill"?"탐사에서만 얻을 수 있는 레시피입니다":r.lock==="guest"?"손님이 레시피를 알려 줄지도 모릅니다":r.lock==="rumor"?"소문 속 희귀 재료가 필요합니다":"직접 조합해서 찾아보십시오"}</p></div></article>`}).join("")}</div>`}
+ else if(tab==="rec"){B.innerHTML=`<div class="rbook">${Object.values(DRK).map(r=>{const kn=recKnown(r.id);return kn?`<article class="rpage"><div class="rpimg"><img src="${drinkThumb(r.id)}" alt=""></div><div class="rptx"><h3>${escB(r.n)} <small class="bty">${r.ty==="coffee"?"커피":r.ty==="parfait"?(r.lock==="secret"?"특별 파르페":"파르페"):"칵테일"}</small></h3><p class="rpd">${escB(DDESC[r.id]||"")}</p><p class="rpl"><b>재료</b> ${r.ing.map(k=>`<span class="${ingCnt(k)>=1?"":"no"}">${escB(ING[k].n)}</span>`).join(" · ")}</p><p class="rpl btgs">${tgTxt(r.id)}</p><p class="rpl"><b>가격</b> ${r.p} 코인</p></div></article>`:`<article class="rpage locked"><div class="rpimg"><img src="${drinkThumb(r.id,0,1)}" alt=""></div><div class="rptx"><h3>???</h3><p class="rpl muted">${r.lock==="hill"?"탐사에서만 얻을 수 있는 레시피입니다":r.lock==="secret"?"특별 레시피 · 손님에게 배워야만 만들 수 있습니다":r.lock==="guest"?"손님이 레시피를 알려 줄지도 모릅니다":r.lock==="rumor"?"소문 속 희귀 재료가 필요합니다":"직접 조합해서 찾아보십시오"}</p></div></article>`}).join("")}</div>`}
  else if(tab==="ing"){B.innerHTML=`<div class="ckhrow"><h4 class="ckh">재료 사기</h4><button class="btn sm ghost" data-btab="make">돌아가기</button></div>`+ingHTML()}
  else if(tab==="rev"){B.innerHTML=revHTML()}
  else if(tab==="log"){const LG2=(BS().log||[]).slice().reverse(),d0=new Date();d0.setHours(0,0,0,0);const td=LG2.filter(x=>x.t>=d0.getTime()),sv=td.filter(x=>x.k==="serve");const sum=sv.reduce((a,x)=>a+(x.coin||0),0),tip=sv.reduce((a,x)=>a+(x.tip||0),0);
@@ -4669,7 +4699,7 @@ const removeNpc=n=>{clearCups(n);n.g.parent&&n.g.parent.remove(n.g);try{n.g.trav
 const walkNpc=(n,dt)=>{if(!n.path||!n.path.length)return!0;const[tx,tz]=n.path[0],dx=tx-n.pos[0],dz=tz-n.pos[1],d=Math.hypot(dx,dz),sp=.9*dt;if(d<=sp){n.pos=[tx,tz];n.path.shift()}else{n.pos=[n.pos[0]+dx/d*sp,n.pos[1]+dz/d*sp];n.g.rotation.y=Math.atan2(dx,dz)}n.ph+=dt*9;const A=Math.sin(n.ph);n.legs.forEach((l,i)=>l.rotation.x=.6*(i?-A:A));n.arms.forEach((l,i)=>l.rotation.x=.4*(i?A:-A));n.g.position.set(n.pos[0],.03*Math.abs(Math.sin(n.ph)),n.pos[1]);return!n.path.length};
 const ordBadge=n=>{if(!n.ob){n.ob=document.createElement("div");n.ob.className="npco";document.body.appendChild(n.ob);n.ob.innerHTML=`<img alt=""><span></span><i class="npat"><b></b></i>`;n.rum&&n.ob.classList.add("rum")}const k=n.order;if(n.ob.dataset.k!==k){n.ob.dataset.k=k;n.ob.querySelector("img").src=drinkThumb(k);n.ob.querySelector("span").textContent=DRK[k].n+(n.more&&n.more.length?` +${n.more.length}`:"")}const f=Math.max(0,1-(n.waitT||0)/PAT);const bb=n.ob.querySelector(".npat b");bb.style.width=(f*100).toFixed(1)+"%";bb.style.background=f>.5?"#7fae5a":f>.25?"#e0a83a":"#d0553a";n.ob.classList.toggle("has",npcHas(n))};
 const npcHas=n=>!!n.order&&(BS().drinks||[]).some(d=>d.k===n.order&&(!d.own||d.own===(ze&&ze.slot)));
-const pickOrder=()=>{const all=Object.values(DRK),kn=all.filter(r=>recKnown(r.id)),unk=all.filter(r=>!recKnown(r.id)&&r.lock!=="rumor"&&r.lock!=="hill");if((Math.random()<.05&&unk.length)||!kn.length)return pick(unk.length?unk:all).id;const kg=kn.filter(r=>r.lock==="guest"),ko=kn.filter(r=>r.lock!=="guest");const pool=kg.length&&(Math.random()<.15||!ko.length)?kg:(ko.length?ko:kn);return pick(pool).id};
+const pickOrder=()=>{const all=Object.values(DRK),kn=all.filter(r=>recKnown(r.id)),unk=all.filter(r=>!recKnown(r.id)&&r.lock!=="rumor"&&r.lock!=="hill"&&r.lock!=="secret");if((Math.random()<.05&&unk.length)||!kn.length)return pick(unk.length?unk:all).id;const kg=kn.filter(r=>r.lock==="guest"||r.lock==="secret"),ko=kn.filter(r=>r.lock!=="guest"&&r.lock!=="secret");const pool=kg.length&&(Math.random()<.15||!ko.length)?kg:(ko.length?ko:kn);return pick(pool).id};
 const stepNpcs=dt=>{const L=LG[BIDS];if(!L||!L.grp)return;const now=performance.now()/1e3,view=viewMap()===BIDS;
  if(barOn()&&!barClosed()&&(view||inBar())){npcT-=dt;if(npcT<=0){npcT=9+Math.random()*12;npcs.length<4&&spawnNpc()}}
  npcs.slice().forEach(n=>{n.t+=dt;n.cool=Math.max(0,n.cool-dt);
@@ -4700,7 +4730,7 @@ window.__barNpcs=()=>npcs;
 
 
 /* ---- 손님과 이야기: 레시피 쪽지 · 소문 ---- */
-const guestGift=(n,afterServe)=>{const unk=Object.values(DRK).filter(r=>r.lock==="guest"&&!recKnown(r.id));const rumHave=(BS().rum||[]).length;
+const guestGift=(n,afterServe)=>{const unk=Object.values(DRK).filter(r=>(r.lock==="guest"||r.lock==="secret")&&!recKnown(r.id));const rumHave=(BS().rum||[]).length;
  if(unk.length&&Math.random()<(afterServe?.55:.35)){const r=pick(unk);commit(st=>{st.bar=Object.assign({},st.bar||{});st.bar.rec=Object.assign({},st.bar.rec||{});st.bar.rec[r.id]=1});npcSay(n,txp("gift",r.n),4.5);toast(`손님이 레시피 쪽지를 두고 갔습니다 · ${r.n}`);addLog("event",`커피바 손님에게서 ${r.n} 레시피를 받았습니다`);return!0}
  if(!1){const R=null;if(R){commit(st=>{st.bar=Object.assign({},st.bar||{});st.bar.rum=(st.bar.rum||[]).concat([R[0]])});npcSay(n,R[1],6);const c2=rumHave+1;toast(c2<=RUMNEED?`소문을 들었습니다 (${c2}/${RUMNEED})`:`소문을 들었습니다 (${c2}/${RUM.length}) · 원두 언덕의 새 장소를 열 수 있을지도`);c2>=RUMNEED&&!BS().mapOpen&&setTimeout(openCoffeeMap,1500);return!0}}
  return!1};
@@ -4855,10 +4885,10 @@ const autoRefill=(lack,need)=>{const buy={};let cost=0;for(const k of lack){cons
 const ZONES=[{home:[-2.0,-1.85,0],board:[-2.45,-2.2,Math.PI],machine:[-1.6,-2.2,Math.PI],shelf:[-2.05,-2.2,Math.PI],pass:[-2.0,-1.6,0]},
              {home:[-.4,-1.85,0],board:[-.05,-1.62,0],machine:[.58,-2.2,Math.PI],shelf:[-.05,-2.2,Math.PI],pass:[-.6,-1.62,0]}];
 const myZone=slot=>{try{const ks=Object.keys(s.members||{}).sort();const i=ks.indexOf(slot);return ZONES[(i<0?0:i)%2]}catch(e){return ZONES[0]}};
-const STAGES={coffee:[["board","prep"],["machine","machine"],["pass","hold"]],cocktail:[["shelf","reach"],["board","shake"],["pass","hold"]]};
+const STAGES={parfait:[["shelf","reach"],["board","prep"],["pass","hold"]],coffee:[["board","prep"],["machine","machine"],["pass","hold"]],cocktail:[["shelf","reach"],["board","shake"],["pass","hold"]]};
 const goStation=(name,anim)=>{const P=meB(),L=LG[BIDS];if(!P||!L||!inBar())return;const z=myZone(ze.slot),sp=z[name];if(!sp)return;const lx=P.pos.x-St[BIDS].x;P.barWork=anim?{k:anim,ry:sp[2]}:null;
  Math.hypot(lx-sp[0],P.pos.z-sp[1])>.15?(lgGo(P,L,sp[0],sp[1],[sp[0],sp[1],sp[2]]),P.lwt2=[sp[0],sp[1]]):(P.g.rotation.y=sp[2]);sendPres()};
-const goStage=(r,i)=>{const seq=STAGES[r&&r.ty==="coffee"?"coffee":"cocktail"],st=seq[Math.max(0,Math.min(2,i))];goStation(st[0],st[1])};
+const goStage=(r,i)=>{const seq=STAGES[r&&STAGES[r.ty]?r.ty:"cocktail"],st=seq[Math.max(0,Math.min(2,i))];goStation(st[0],st[1])};
 /* 움직임: 자리에 도착하면 그 일에 맞게 팔을 움직임 (상대 화면에도 같은 자세) */
 {const msW=mapStep;mapStep=function(t,e,a){const r=msW.apply(this,arguments);try{const W=t.barWork;if(t.map===BIDS&&W&&!(t.mwp&&t.mwp.length)&&!(show&&show.P===t)&&t.arms&&t.arms.length>1){const tm=performance.now()/1e3,A=t.arms;let dr=W.ry-t.g.rotation.y;dr=Math.atan2(Math.sin(dr),Math.cos(dr));t.g.rotation.y+=dr*Math.min(1,e*8);
    if(W.k==="machine"){A[0].rotation.x=-1.25+.08*Math.sin(tm*3);A[1].rotation.x=-1.0-.25*Math.max(0,Math.sin(tm*2.2));A[0].rotation.z=.15;A[1].rotation.z=-.15}
@@ -4901,7 +4931,7 @@ const carryServe=(id,q,n)=>{const P=meB(),L=LG[BIDS];if(!P||!L){const i=takeDrin
  if(h!==last){last=h;el.innerHTML=h}}catch(x){}};setInterval(upd2,700)}
 
 /* 소문을 다 모았을 때 크게 알림 */
-window.__barServe=(i,n)=>serveIdx(i,n);window.__barIngIcon=k=>{try{return ingIcon(k)}catch(e){return""}};window.__rumTest=N=>{let c=0;for(let i=0;i<N;i++){const n={nm:"x"};const keep=npcs.slice();npcs.length=0;rumAssign(n);n.rum&&c++;npcs.push(...keep)}return c};window.__barShowCarry=(id,q,n)=>{showOff(id,1);carryServe(id,q,n)};window.__barUnlockNoti=()=>{const d=document.createElement("div");d.className="barNoti";d.innerHTML='<span class="bnIc">🗺️</span><div><b>새 탐사 지역이 열렸어요</b><small>소문 '+RUMNEED+'개를 써서 원두 언덕을 열었습니다</small></div><button type="button" aria-label="닫기">✕</button>';document.body.appendChild(d);const rm=()=>{d.classList.add("out");setTimeout(()=>d.remove(),400)};d.querySelector("button").onclick=rm;setTimeout(rm,8000)};
+window.__barServe=(i,n)=>serveIdx(i,n);window.__barDrinkThumb=id=>drinkThumb(id);window.__barIngIcon=k=>{try{return ingIcon(k)}catch(e){return""}};window.__rumTest=N=>{let c=0;for(let i=0;i<N;i++){const n={nm:"x"};const keep=npcs.slice();npcs.length=0;rumAssign(n);n.rum&&c++;npcs.push(...keep)}return c};window.__barShowCarry=(id,q,n)=>{showOff(id,1);carryServe(id,q,n)};window.__barUnlockNoti=()=>{const d=document.createElement("div");d.className="barNoti";d.innerHTML='<span class="bnIc">🗺️</span><div><b>새 탐사 지역이 열렸어요</b><small>소문 '+RUMNEED+'개를 써서 원두 언덕을 열었습니다</small></div><button type="button" aria-label="닫기">✕</button>';document.body.appendChild(d);const rm=()=>{d.classList.add("out");setTimeout(()=>d.remove(),400)};d.querySelector("button").onclick=rm;setTimeout(rm,8000)};
 
 /* 손님 뽀잉뽀잉: 누를 때마다 몸이 통통 튐 */
 window.__boingStep=function(){const now=performance.now()/1e3;npcs.forEach(n=>{if(!n.g)return;if(!n.gs0)n.gs0=n.g.scale.clone();const t=n.boing!=null?now-n.boing:9;
