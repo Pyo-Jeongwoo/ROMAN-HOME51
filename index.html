@@ -4639,7 +4639,7 @@ const barRev=()=>{const B=BS(),out=(B.rev||[]).concat(Object.values(B.revm||{}))
 const barLog=B=>{B=B||BS();const m=B.logm||{},seen=new Set(),out=[];(B.log||[]).concat(Object.values(m)).forEach(x=>{if(!x||!x.t)return;const k=x.t+"|"+(x.who||"")+"|"+(x.d||"");if(seen.has(k))return;seen.add(k);out.push(x)});out.sort((a,b)=>a.t-b.t);return out.slice(-500)};
 const pushLog=x=>commit(st=>{st.bar=Object.assign({},st.bar||{});const e=Object.assign({t:Date.now()},x),id=e.t.toString(36)+Math.random().toString(36).slice(2,5);st.bar.logm=Object.assign({},st.bar.logm||{});st.bar.logm[id]=e;const ks=Object.keys(st.bar.logm);if(ks.length>520){ks.sort((a,b)=>(st.bar.logm[a].t||0)-(st.bar.logm[b].t||0)).slice(0,ks.length-500).forEach(k=>delete st.bar.logm[k])}if(st.bar.log&&st.bar.log.length&&ks.length>520)st.bar.log=[];if(x.k==="serve"){const k=dayKey(),me=ze?ze.slot:"x";st.bar.dayS=Object.assign({},st.bar.dayS||{});const D=st.bar.dayS[me]&&st.bar.dayS[me].d===k?st.bar.dayS[me]:{d:k,n:0,coin:0,tip:0};st.bar.dayS[me]={d:k,n:D.n+1,coin:D.coin+(x.coin||0),tip:D.tip+(x.tip||0)}}});
 /* 오늘 장사: 날짜별 누계 (장부 줄 수와 상관없이 하루 동안 온 손님 전부) */
-const dayStats=()=>{const B=BS(),k=dayKey(),d0=new Date();d0.setHours(0,0,0,0);const sv=barLog(B).filter(x=>x.t>=d0.getTime()&&x.k==="serve"),L={n:sv.length,coin:sv.reduce((a,x)=>a+(x.coin||0),0),tip:sv.reduce((a,x)=>a+(x.tip||0),0)};const S={n:0,coin:0,tip:0};Object.values(B.dayS||{}).forEach(D=>{D&&D.d===k&&(S.n+=D.n||0,S.coin+=D.coin||0,S.tip+=D.tip||0)});const O=B.day&&B.day.d===k?B.day:{n:0,coin:0,tip:0};return[L,S,O].reduce((a,b)=>(b.n||0)>(a.n||0)?b:a)};
+const dayStats=()=>{const B=BS(),k=dayKey(),d0=new Date();d0.setHours(0,0,0,0);const sv=barLog(B).filter(x=>x.t>=d0.getTime()&&x.k==="serve"),L={n:sv.length,coin:sv.reduce((a,x)=>a+(x.coin||0),0),tip:sv.reduce((a,x)=>a+(x.tip||0),0)};const S={n:0,coin:0,tip:0};Object.values(B.dayS||{}).forEach(D=>{D&&D.d===k&&(S.n+=D.n||0,S.coin+=D.coin||0,S.tip+=D.tip||0)});const O=B.day&&B.day.d===k?B.day:{n:0,coin:0,tip:0};const T={n:S.n+(O.n||0),coin:S.coin+(O.coin||0),tip:S.tip+(O.tip||0)};return(L.n||0)>T.n?L:T};
 
 /* ---- 제조: 주방과 같은 룰렛 ① ② ③ + 맛 보정 ---- */
 const sayMe=t=>{try{const P=meB();if(!P)return;P.say={t,at:Date.now()};sayBubble(ze.slot,t,!0);sendPres()}catch(e){}};
@@ -5015,7 +5015,7 @@ setInterval(()=>{try{if(!ze||viewMap()!==BIDS||!barOn())return;const L=LG[BIDS];
 /* 만들기를 시작하면 그 손님은 '내가 만드는 중'으로 표시 → 상대 자동 운영은 건너뜀 */
 window.__barMk=n=>{n&&n.gid&&(n.mk=ze.slot,gsPut(n.gid,{mk:ze.slot}))};
 
-window.__barT={pushLog,addReview,barLog,barRev,dayStats,autoRefill,qsFlush};
+window.__barT={dayKey,pushLog,addReview,barLog,barRev,dayStats,autoRefill,qsFlush};
 }
 
 /* ================= 화면 진단 기록 (깜빡임 추적) · 정우 전용 › 화면 진단 ================= */
